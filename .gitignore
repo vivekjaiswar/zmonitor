@@ -31,3 +31,4 @@ extra/exe-builder/obj
 /license-server/*.db
 /license-server/backups
 .gstack/
+.devcontainer

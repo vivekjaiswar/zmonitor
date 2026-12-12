@@ -1,5 +1,6 @@
 const { MonitorType } = require("./monitor-type");
-const { UP, log, evaluateJsonQuery } = require("../../src/util");
+const { UP, log } = require("../../src/util");
+const { evaluateJsonQuery } = require("../jsonata-sandbox");
 const snmp = require("net-snmp");
 const { R } = require("redbean-node");
 const dayjs = require("dayjs");
@@ -64,9 +65,15 @@ class SNMPMonitorType extends MonitorType {
             // (auth/priv protocols, passwords), validation, secure storage,
             // and database migrations, which is intentionally left for
             // a follow-up PR to keep this change scoped.
-            sessionOptions.securityLevel = snmp.SecurityLevel.noAuthNoPriv;
-            sessionOptions.username = monitor.snmp_v3_username;
-            return snmp.createV3Session(monitor.hostname, monitor.snmp_v3_username, sessionOptions);
+            // net-snmp takes the v3 user as an object; a bare string leaves user.name undefined.
+            return snmp.createV3Session(
+                monitor.hostname,
+                {
+                    name: monitor.snmp_v3_username,
+                    level: snmp.SecurityLevel.noAuthNoPriv,
+                },
+                sessionOptions
+            );
         }
 
         return snmp.createSession(monitor.hostname, monitor.radiusPassword, sessionOptions);

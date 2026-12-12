@@ -16,7 +16,7 @@
         <div class="login-form-side">
             <div class="dot-bg" aria-hidden="true"></div>
             <div class="form shadow-box">
-                <form @submit.prevent="submit">
+                <form aria-label="Login Form" @submit.prevent="submit">
                     <h1 class="title">{{ $t("Login") }}</h1>
                     <p class="sub">{{ $t("loginWelcomeBack") }}</p>
 

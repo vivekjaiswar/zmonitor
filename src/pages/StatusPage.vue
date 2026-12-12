@@ -157,10 +157,11 @@
                         data-testid="analytics-type-select"
                     >
                         <option :value="null">{{ $t("None") }}</option>
-                        <option value="google">{{ $t("Google") }}</option>
-                        <option value="umami">{{ $t("Umami") }}</option>
-                        <option value="plausible">{{ $t("Plausible") }}</option>
-                        <option value="matomo">{{ $t("Matomo") }}</option>
+                        <option value="google">Google</option>
+                        <option value="umami">Umami</option>
+                        <option value="plausible">Plausible</option>
+                        <option value="matomo">Matomo</option>
+                        <option value="rybbit">Rybbit</option>
                     </select>
                 </div>
 
@@ -782,10 +783,6 @@ export default {
             return {};
         },
 
-        incidentClass() {
-            return "bg-" + this.incident.style;
-        },
-
         maintenanceClass() {
             return "bg-maintenance";
         },
@@ -996,19 +993,6 @@ export default {
                     this.imgDataUrl = this.config.icon;
                 }
 
-                this.maintenanceList = res.data.maintenanceList;
-                this.$root.publicGroupList = res.data.publicGroupList;
-
-                this.loading = false;
-
-                feedInterval = setInterval(
-                    () => {
-                        this.updateHeartbeatList();
-                    },
-                    Math.max(5, this.config.autoRefreshInterval) * 1000
-                );
-
-                this.incident = res.data.incident;
                 this.maintenanceList = res.data.maintenanceList;
                 this.$root.publicGroupList = res.data.publicGroupList;
 
