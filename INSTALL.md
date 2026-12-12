@@ -73,6 +73,7 @@ Environment variables you can set before running the script:
 | `ZMONITOR_PORT`      | `3001`           | Host port to expose                       |
 | `ZMONITOR_DIR`       | `/opt/zmonitor`  | Where the compose file + data are stored  |
 | `DOMAIN`             | unset            | Enables Nginx + Let's Encrypt SSL          |
+| `ZMONITOR_BIND`      | `127.0.0.1` with `DOMAIN`, else `0.0.0.0` | Host address the port listens on |
 
 The script is safe to re-run — running it again pulls the latest image and
 recreates the container in place, so it also doubles as the upgrade command.

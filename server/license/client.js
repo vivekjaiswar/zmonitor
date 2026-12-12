@@ -76,9 +76,10 @@ async function getOrCreateInstallId() {
  * @returns {Promise<void>}
  */
 async function checkIn() {
-    const url = process.env.ZMONITOR_LICENSE_SERVER_URL;
-    if (!url) {
-        return; // not configured - stay on whatever cached/default state exists
+    // Default is the host INSTALL.md tells customers to allowlist; "off" disables check-in.
+    const url = process.env.ZMONITOR_LICENSE_SERVER_URL || "https://license.zennialhub.in";
+    if (url === "off") {
+        return;
     }
 
     if (!(await Settings.get("licenseFirstAttemptAt"))) {

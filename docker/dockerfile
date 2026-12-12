@@ -80,21 +80,13 @@ RUN apt update && \
 # Build the healthcheck binary in Golang
 # Run npm run build-healthcheck-armv7 in the host first, otherwise it will be super slow where it is building the armv7 healthcheck
 ############################################
-FROM golang:1-buster AS build_healthcheck
+FROM golang:1-bookworm AS build_healthcheck
 WORKDIR /app
 ARG TARGETPLATFORM
 COPY ./extra/ ./extra/
 
-## Switch to archive.debian.org
-RUN sed -i '/^deb/s/^/#/' /etc/apt/sources.list \
-    && echo "deb http://archive.debian.org/debian buster main contrib non-free" | tee -a /etc/apt/sources.list \
-    && echo "deb http://archive.debian.org/debian-security buster/updates main contrib non-free" | tee -a /etc/apt/sources.list \
-    && echo "deb http://archive.debian.org/debian buster-updates main contrib non-free" | tee -a /etc/apt/sources.list
-
 # Compile healthcheck.go
 RUN apt update && \
-    apt --yes --no-install-recommends install curl && \
-    curl -sL https://deb.nodesource.com/setup_18.x | bash && \
     apt --yes --no-install-recommends install nodejs && \
     node ./extra/build-healthcheck.js $TARGETPLATFORM && \
     apt --yes remove nodejs
@@ -110,8 +102,9 @@ ENV PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=1
 COPY --chown=node:node .npmrc .npmrc
 COPY --chown=node:node package.json package.json
 COPY --chown=node:node package-lock.json package-lock.json
-RUN npm ci --omit=dev
-COPY . .
+RUN npm ci
+COPY --chown=node:node . .
+RUN npm run build && npm prune --omit=dev
 COPY --chown=node:node --from=build_healthcheck /app/extra/healthcheck /app/extra/healthcheck
 RUN mkdir ./data
 

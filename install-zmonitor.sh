@@ -10,6 +10,7 @@
 #   ZMONITOR_PORT=3001        # host port to expose (default: 3001)
 #   ZMONITOR_DIR=/opt/zmonitor  # install/data directory (default: /opt/zmonitor)
 #   DOMAIN=monitor.example.com  # if set, also configures Nginx + Let's Encrypt SSL
+#   ZMONITOR_BIND=0.0.0.0     # host address for the port (default: 127.0.0.1 with DOMAIN, else 0.0.0.0)
 #
 # Safe to re-run: pulls the latest image and recreates the container if needed.
 
@@ -20,6 +21,8 @@ INSTALL_DIR="${ZMONITOR_DIR:-/opt/zmonitor}"
 DATA_DIR="$INSTALL_DIR/data"
 COMPOSE_FILE="$INSTALL_DIR/compose.yaml"
 PORT="${ZMONITOR_PORT:-3001}"
+# With DOMAIN, nginx is the only public entry point, so the app port stays on localhost.
+BIND="${ZMONITOR_BIND:-$([ -n "${DOMAIN:-}" ] && echo 127.0.0.1 || echo 0.0.0.0)}"
 
 log() { echo -e "\n==> $1"; }
 
@@ -69,6 +72,12 @@ if [ -n "${SUDO_USER:-${USER:-}}" ] && ! id -nG "${SUDO_USER:-$USER}" 2>/dev/nul
     $SUDO usermod -aG docker "${SUDO_USER:-$USER}" || true
 fi
 
+if ss -ltnH "sport = :$PORT" 2>/dev/null | grep -q . && \
+   ! $SUDO docker ps --format '{{.Names}} {{.Ports}}' 2>/dev/null | grep -q "^zmonitor .*:$PORT->"; then
+    echo "ERROR: port $PORT is already in use. Re-run with a free port, e.g. ZMONITOR_PORT=3011 $0" >&2
+    exit 1
+fi
+
 log "Setting up $INSTALL_DIR ..."
 $SUDO mkdir -p "$DATA_DIR"
 
@@ -80,7 +89,7 @@ services:
     container_name: zmonitor
     restart: unless-stopped
     ports:
-      - "$PORT:3001"
+      - "$BIND:$PORT:3001"
     volumes:
       - $DATA_DIR:/app/data
 EOF
@@ -129,6 +138,8 @@ EOF
         echo "WARNING: certbot failed — check that $DOMAIN's DNS points at this server, then re-run: sudo certbot --nginx -d $DOMAIN"
 
     ACCESS_URL="https://$DOMAIN"
+elif [ "$BIND" = "127.0.0.1" ]; then
+    ACCESS_URL="http://127.0.0.1:$PORT (this server only: use an SSH tunnel or set DOMAIN)"
 else
     IP="$(curl -fs -4 ifconfig.me 2>/dev/null || hostname -I | awk '{print $1}')"
     ACCESS_URL="http://$IP:$PORT"
