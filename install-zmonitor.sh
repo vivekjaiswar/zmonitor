@@ -100,6 +100,79 @@ $SUDO docker compose -f "$COMPOSE_FILE" pull
 log "Starting ZMonitor..."
 $SUDO docker compose -f "$COMPOSE_FILE" up -d
 
+log "Installing daily auto-update (turn off: sudo systemctl disable --now zmonitor-update.timer)..."
+# Only enable the timer on first install, so a customer who turned it off stays off after re-running this script.
+[ -e /etc/systemd/system/zmonitor-update.timer ] && ENABLE_UPDATES=0 || ENABLE_UPDATES=1
+$SUDO tee /usr/local/bin/zmonitor-update > /dev/null <<'EOF'
+#!/bin/bash
+# Pull a newer ZMonitor image; keep it only if it turns healthy, else restore data and the old image.
+set -euo pipefail
+DIR="${ZMONITOR_DIR:-/opt/zmonitor}"
+COMPOSE=(docker compose -f "$DIR/compose.yaml")
+IMAGE="$(awk '$1 == "image:" {print $2; exit}' "$DIR/compose.yaml")"
+
+old="$(docker inspect -f '{{.Image}}' zmonitor)"
+"${COMPOSE[@]}" pull -q
+new="$(docker image inspect -f '{{.Id}}' "$IMAGE")"
+[ "$new" = "$old" ] && { echo "Already up to date."; exit 0; }
+if [ "$new" = "$(cat "$DIR/.bad-image" 2>/dev/null)" ]; then
+    docker tag "$old" "$IMAGE"
+    echo "Skipping $new: it failed its health check before."; exit 0
+fi
+
+echo "Updating to $new ..."
+"${COMPOSE[@]}" stop
+rm -rf "$DIR/data.pre-update"
+cp -a "$DIR/data" "$DIR/data.pre-update"
+"${COMPOSE[@]}" up -d
+
+for _ in $(seq 1 60); do
+    case "$(docker inspect -f '{{.State.Health.Status}}' zmonitor)" in
+        healthy) echo "Updated."; exit 0 ;;
+        unhealthy) break ;;
+    esac
+    sleep 10
+done
+
+echo "New image did not become healthy; rolling back." >&2
+echo "$new" > "$DIR/.bad-image"
+"${COMPOSE[@]}" stop
+rm -rf "$DIR/data"
+mv "$DIR/data.pre-update" "$DIR/data"
+docker tag "$old" "$IMAGE"
+"${COMPOSE[@]}" up -d
+exit 1
+EOF
+$SUDO chmod 755 /usr/local/bin/zmonitor-update
+
+$SUDO tee /etc/systemd/system/zmonitor-update.service > /dev/null <<EOF
+[Unit]
+Description=Update ZMonitor to the latest published image
+Requires=docker.service
+After=docker.service
+
+[Service]
+Type=oneshot
+Environment=ZMONITOR_DIR=$INSTALL_DIR
+ExecStart=/usr/local/bin/zmonitor-update
+EOF
+$SUDO tee /etc/systemd/system/zmonitor-update.timer > /dev/null <<EOF
+[Unit]
+Description=Daily ZMonitor update check
+
+[Timer]
+OnCalendar=*-*-* 03:00:00
+RandomizedDelaySec=1h
+Persistent=true
+
+[Install]
+WantedBy=timers.target
+EOF
+$SUDO systemctl daemon-reload
+if [ "$ENABLE_UPDATES" = 1 ]; then
+    $SUDO systemctl enable --now zmonitor-update.timer
+fi
+
 log "Waiting for ZMonitor to become healthy..."
 for _ in $(seq 1 30); do
     status="$($SUDO docker inspect --format='{{.State.Health.Status}}' zmonitor 2>/dev/null || echo starting)"

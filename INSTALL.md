@@ -78,6 +78,22 @@ Environment variables you can set before running the script:
 The script is safe to re-run — running it again pulls the latest image and
 recreates the container in place, so it also doubles as the upgrade command.
 
+## Automatic updates
+
+The installer adds a daily systemd timer (around 03:00 server time) that pulls the
+newest ZMonitor image. Before switching, it stops ZMonitor and copies the data
+directory to `data.pre-update`. If the new version is not healthy within 10 minutes,
+it restores that copy and the previous image, and skips that image from then on.
+
+```bash
+sudo systemctl list-timers zmonitor-update.timer   # next run
+sudo journalctl -u zmonitor-update                  # what each run did
+sudo zmonitor-update                                # update now
+sudo systemctl disable --now zmonitor-update.timer  # turn automatic updates off
+```
+
+An update needs free disk space for one extra copy of the data directory.
+
 ## Verify
 
 ```bash
