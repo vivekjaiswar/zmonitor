@@ -36,8 +36,9 @@ jobs:
             echo "Up to date."; exit 0
           fi
           branch="upstream-sync/$latest"
-          if git ls-remote --exit-code --heads origin "$branch" >/dev/null; then
-            echo "$branch already exists, waiting for review."; exit 0
+          # Skip only once a PR exists: a run that pushed the branch but failed to open the PR must be able to retry.
+          if [ -n "$(gh pr list --head "$branch" --state all --json number --jq '.[].number')" ]; then
+            echo "A PR for $branch already exists, waiting for review."; exit 0
           fi
 
           # ZMonitor began as a copy of $current with no shared history; until the first
@@ -63,7 +64,7 @@ jobs:
           if [ "$n" -eq 0 ]; then
             if npm ci --no-audit --no-fund && npm run build && npm run test-backend; then tests="passed"; else tests="**FAILED**, see this workflow run's log"; fi
           fi
-          git push -q origin "$branch"
+          git push -qf origin "$branch"
           {
             echo "Merges Uptime Kuma [$latest](https://github.com/louislam/uptime-kuma/releases/tag/$latest) (from $current)."
             echo
