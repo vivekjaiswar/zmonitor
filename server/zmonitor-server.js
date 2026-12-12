@@ -110,6 +110,7 @@ class ZMonitorServer {
         }
 
         // Set Monitor Types
+<<<<<<< HEAD:server/zmonitor-server.js
         ZMonitorServer.monitorTypeList["real-browser"] = new RealBrowserMonitorType();
         ZMonitorServer.monitorTypeList["tailscale-ping"] = new TailscalePing();
         ZMonitorServer.monitorTypeList["websocket-upgrade"] = new WebSocketMonitorType();
@@ -133,6 +134,34 @@ class ZMonitorServer {
         ZMonitorServer.monitorTypeList["mysql"] = new MysqlMonitorType();
         ZMonitorServer.monitorTypeList["oracledb"] = new OracleDbMonitorType();
         ZMonitorServer.monitorTypeList["ntp"] = new NTPMonitorType();
+=======
+        UptimeKumaServer.monitorTypeList["real-browser"] = new RealBrowserMonitorType();
+        UptimeKumaServer.monitorTypeList["tailscale-ping"] = new TailscalePing();
+        UptimeKumaServer.monitorTypeList["websocket-upgrade"] = new WebSocketMonitorType();
+        UptimeKumaServer.monitorTypeList["dns"] = new DnsMonitorType();
+        UptimeKumaServer.monitorTypeList["postgres"] = new PostgresMonitorType();
+        UptimeKumaServer.monitorTypeList["mqtt"] = new MqttMonitorType();
+        UptimeKumaServer.monitorTypeList["smtp"] = new SMTPMonitorType();
+        UptimeKumaServer.monitorTypeList["group"] = new GroupMonitorType();
+        UptimeKumaServer.monitorTypeList["snmp"] = new SNMPMonitorType();
+        UptimeKumaServer.monitorTypeList["grpc-keyword"] = new GrpcKeywordMonitorType();
+        UptimeKumaServer.monitorTypeList["mongodb"] = new MongodbMonitorType();
+        UptimeKumaServer.monitorTypeList["rabbitmq"] = new RabbitMqMonitorType();
+        UptimeKumaServer.monitorTypeList["sip-options"] = new SIPMonitorType();
+        UptimeKumaServer.monitorTypeList["gamedig"] = new GameDigMonitorType();
+        UptimeKumaServer.monitorTypeList["steam"] = new SteamMonitorType();
+        UptimeKumaServer.monitorTypeList["port"] = new TCPMonitorType();
+        UptimeKumaServer.monitorTypeList["manual"] = new ManualMonitorType();
+        UptimeKumaServer.monitorTypeList["globalping"] = new GlobalpingMonitorType(this.getUserAgent());
+        UptimeKumaServer.monitorTypeList["redis"] = new RedisMonitorType();
+        UptimeKumaServer.monitorTypeList["pm2"] = new PM2MonitorType();
+        UptimeKumaServer.monitorTypeList["system-service"] = new SystemServiceMonitorType();
+        UptimeKumaServer.monitorTypeList["sqlserver"] = new MssqlMonitorType();
+        UptimeKumaServer.monitorTypeList["mysql"] = new MysqlMonitorType();
+        UptimeKumaServer.monitorTypeList["sftp"] = new SFTPMonitorType();
+        UptimeKumaServer.monitorTypeList["oracledb"] = new OracleDbMonitorType();
+        UptimeKumaServer.monitorTypeList["ntp"] = new NTPMonitorType();
+>>>>>>> upstream/2.5.13:server/uptime-kuma-server.js
 
         // Allow all CORS origins (polling) in development
         let cors = undefined;
@@ -581,13 +610,16 @@ const { MongodbMonitorType } = require("./monitor-types/mongodb");
 const { RabbitMqMonitorType } = require("./monitor-types/rabbitmq");
 const { SIPMonitorType } = require("./monitor-types/sip-options");
 const { GameDigMonitorType } = require("./monitor-types/gamedig");
+const { SteamMonitorType } = require("./monitor-types/steam");
 const { TCPMonitorType } = require("./monitor-types/tcp.js");
 const { ManualMonitorType } = require("./monitor-types/manual");
 const { GlobalpingMonitorType } = require("./monitor-types/globalping");
 const { RedisMonitorType } = require("./monitor-types/redis");
+const { PM2MonitorType } = require("./monitor-types/pm2");
 const { SystemServiceMonitorType } = require("./monitor-types/system-service");
 const { MssqlMonitorType } = require("./monitor-types/mssql");
 const { MysqlMonitorType } = require("./monitor-types/mysql");
+const { SFTPMonitorType } = require("./monitor-types/sftp");
 const { OracleDbMonitorType } = require("./monitor-types/oracledb");
 const { NTPMonitorType } = require("./monitor-types/ntp");
 const Monitor = require("./model/monitor");

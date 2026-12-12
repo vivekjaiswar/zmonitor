@@ -69,6 +69,24 @@ if (process.env.ZMONITOR_WS_ORIGIN_CHECK === "bypass") {
     log.warn("server", "WebSocket Origin Check: " + process.env.ZMONITOR_WS_ORIGIN_CHECK);
 }
 
+if (isDev || process.env.UPTIME_KUMA_DEBUG_INSPECTOR === "1") {
+    const inspector = require("inspector");
+    let inspectorHost = "127.0.0.1";
+
+    log.warn("server", "Node.js Inspector is enabled. You can connect to it via Chrome DevTools or VSCode.");
+    log.warn("server", "Node.js Inspector is listening on:", inspector.url());
+
+    if (process.env.UPTIME_KUMA_IS_CONTAINER === "1") {
+        log.warn(
+            "server",
+            "You need to expose the port 9229:9229 in your docker command or docker compose, and ssh tunneling in order to connect to it."
+        );
+        inspectorHost = "0.0.0.0";
+    }
+
+    inspector.open(9229, inspectorHost);
+}
+
 const checkVersion = require("./check-version");
 log.info("server", "ZMonitor Version:", checkVersion.version);
 
@@ -244,7 +262,7 @@ const { logSocketHandler } = require("./socket-handlers/log-socket-handler");
 const { licenseSocketHandler } = require("./socket-handlers/license-socket-handler");
 const { generalSocketHandler } = require("./socket-handlers/general-socket-handler");
 const { Settings } = require("./settings");
-const apicache = require("./modules/apicache");
+const apicache = require("./utils/response-cache");
 const { resetChrome } = require("./monitor-types/real-browser-monitor-type");
 const { EmbeddedMariaDB } = require("./embedded-mariadb");
 const { SetupDatabase } = require("./setup-database");
@@ -1365,11 +1383,15 @@ let needSetup = false;
                 bean.gamedigGivenPortOnly = monitor.gamedigGivenPortOnly;
                 bean.gamedigToken = monitor.gamedigToken;
                 bean.remote_browser = monitor.remote_browser;
+                bean.screenshot_delay = monitor.screenshot_delay;
                 bean.smtpSecurity = monitor.smtpSecurity;
                 bean.snmpVersion = monitor.snmpVersion;
                 bean.snmpOid = monitor.snmpOid;
                 bean.snmp_v3_username = monitor.snmpV3Username;
+<<<<<<< HEAD
                 bean.snmpMode = monitor.snmpMode;
+=======
+>>>>>>> upstream/2.5.13
                 bean.jsonPathOperator = monitor.jsonPathOperator;
                 bean.retry_only_on_status_code_failure = Boolean(monitor.retryOnlyOnStatusCodeFailure);
                 bean.timeout = monitor.timeout;
@@ -1379,7 +1401,16 @@ let needSetup = false;
                 bean.conditions = JSON.stringify(monitor.conditions);
                 bean.manual_status = monitor.manual_status;
                 bean.system_service_name = monitor.system_service_name;
+<<<<<<< HEAD
                 bean.expected_tls_alert = monitor.expectedTlsAlert;
+=======
+                bean.sshUsername = monitor.sshUsername;
+                bean.sshPassword = monitor.sshPassword;
+                bean.sftpPath = monitor.sftpPath;
+                bean.sshPrivateKey = monitor.sshPrivateKey;
+                bean.sshPassphrase = monitor.sshPassphrase;
+                bean.sshAuthMethod = monitor.sshAuthMethod;
+>>>>>>> upstream/2.5.13
                 bean.ntp_stratum_threshold = monitor.ntpStratumThreshold;
                 bean.ntp_time_offset_threshold = monitor.ntpTimeOffsetThreshold;
                 bean.ntp_root_dispersion_threshold = monitor.ntpRootDispersionThreshold;

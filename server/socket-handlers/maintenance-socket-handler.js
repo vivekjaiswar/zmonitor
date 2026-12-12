@@ -1,8 +1,13 @@
 const { checkLogin } = require("../util-server");
 const { log } = require("../../src/util");
 const { R } = require("redbean-node");
+<<<<<<< HEAD
 const apicache = require("../modules/apicache");
 const { ZMonitorServer } = require("../zmonitor-server");
+=======
+const apicache = require("../utils/response-cache");
+const { UptimeKumaServer } = require("../uptime-kuma-server");
+>>>>>>> upstream/2.5.13
 const Maintenance = require("../model/maintenance");
 const server = ZMonitorServer.getInstance();
 

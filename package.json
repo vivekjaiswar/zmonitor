@@ -1,6 +1,11 @@
 {
+<<<<<<< HEAD
     "name": "zmonitor",
     "version": "2.8.0",
+=======
+    "name": "uptime-kuma",
+    "version": "2.5.13",
+>>>>>>> upstream/2.5.13
     "license": "MIT",
     "repository": {
         "type": "git",
@@ -37,6 +42,19 @@
         "playwright-show-report": "playwright show-report ./private/playwright-report",
         "tsc": "tsc --project ./tsconfig-backend.json",
         "vite-preview-dist": "vite preview --host --config ./config/vite.config.js",
+<<<<<<< HEAD
+=======
+        "build-docker-base": "docker buildx build -f docker/debian-base.dockerfile --platform linux/amd64,linux/arm64,linux/arm/v7 -t louislam/uptime-kuma:base2 --target base2 . --push",
+        "build-docker-base-slim": "docker buildx build -f docker/debian-base.dockerfile --platform linux/amd64,linux/arm64,linux/arm/v7 -t louislam/uptime-kuma:base2-slim --target base2-slim . --push",
+        "build-docker-builder-go": "docker buildx build -f docker/builder-go.dockerfile --platform linux/amd64,linux/arm64,linux/arm/v7 -t louislam/uptime-kuma:builder-go . --push",
+        "build-docker-nightly-local": "npm run build && docker build -f docker/dockerfile -t louislam/uptime-kuma:nightly2 --target nightly .",
+        "build-docker-pr-test": "docker buildx build -f docker/dockerfile --platform linux/amd64,linux/arm64 -t louislam/uptime-kuma:pr-test2 --target pr-test2 . --push",
+        "upload-artifacts": "node extra/release/upload-artifacts.mjs",
+        "upload-artifacts-beta": "node extra/release/upload-artifacts-beta.mjs",
+        "setup": "git checkout 2.5.13 && npm ci --omit dev --no-audit && npm run download-dist",
+        "download-dist": "node extra/download-dist.js",
+        "mark-as-nightly": "node extra/mark-as-nightly.js",
+>>>>>>> upstream/2.5.13
         "reset-password": "node extra/reset-password.js",
         "remove-2fa": "node extra/remove-2fa.js",
         "simple-dns-server": "node extra/simple-dns-server.js",
@@ -44,10 +62,24 @@
         "simple-mongo": "docker run --rm -p 27017:27017 mongo",
         "simple-postgres": "docker run --rm -p 5432:5432 -e POSTGRES_PASSWORD=postgres postgres",
         "simple-mariadb": "docker run --rm -p 3306:3306 -e MYSQL_ROOT_PASSWORD=mariadb# mariadb",
+<<<<<<< HEAD
+=======
+        "release-final": "node ./extra/release/release.mjs",
+        "release-beta": "node ./extra/release/release.mjs --beta",
+        "release-nightly": "node ./extra/release/nightly.mjs",
+        "git-remove-tag": "git tag -d",
+>>>>>>> upstream/2.5.13
         "build-dist-and-restart": "npm run build && npm run start-server-dev",
         "build-healthcheck-armv7": "cross-env GOOS=linux GOARCH=arm GOARM=7 go build -x -o ./extra/healthcheck-armv7 ./extra/healthcheck.go",
         "start-dev-container": "cd docker && docker-compose -f docker-compose-dev.yml up --force-recreate",
+<<<<<<< HEAD
         "reset-migrate-aggregate-table-state": "node extra/reset-migrate-aggregate-table-state.js"
+=======
+        "rebase-pr-to-1.23.X": "node extra/rebase-pr.js 1.23.X",
+        "reset-migrate-aggregate-table-state": "node extra/reset-migrate-aggregate-table-state.js",
+        "generate-changelog": "node ./extra/release/generate-changelog.mjs",
+        "create-release": "node ./extra/release/create-release.mjs"
+>>>>>>> upstream/2.5.13
     },
     "dependencies": {
         "@grpc/grpc-js": "~1.8.22",
@@ -77,6 +109,7 @@
         "gamedig": "~5.3.2",
         "globalping": "~0.2.0",
         "html-escaper": "~3.0.3",
+        "http-cache-semantics": "~4.3.0",
         "http-cookie-agent": "~5.0.4",
         "http-graceful-shutdown": "~3.1.15",
         "http-proxy-agent": "~7.0.2",
@@ -85,18 +118,19 @@
         "is-url": "~1.2.4",
         "isomorphic-ws": "~5.0.0",
         "jsesc": "~3.0.2",
-        "jsonata": "~2.1.0",
+        "jsonata": "2.2.0",
         "jsonwebtoken": "~9.0.3",
         "jwt-decode": "~3.1.2",
         "kafkajs": "~2.2.4",
         "knex": "~3.1.0",
         "leaflet": "^1.9.4",
         "limiter": "~2.1.0",
-        "liquidjs": "~10.26.0",
+        "liquidjs": "~10.30.1",
         "marked": "~14.1.4",
         "mitt": "~3.0.1",
         "mongodb": "~4.17.2",
         "mqtt": "~4.3.8",
+        "ms": "~2.1.3",
         "mssql": "~12.0.0",
         "mysql2": "~3.11.5",
         "nanoid": "~3.3.11",
@@ -125,6 +159,11 @@
         "socket.io-client": "~4.8.3",
         "socks-proxy-agent": "~8.0.5",
         "sqlstring": "~2.3.3",
+<<<<<<< HEAD
+=======
+        "ssh2-sftp-client": "~12.0.1",
+        "tar": "~6.2.1",
+>>>>>>> upstream/2.5.13
         "tcp-ping": "~0.1.1",
         "thirty-two": "~1.0.2",
         "tldts": "~7.0.23",
@@ -178,6 +217,7 @@
         "qrcode": "~1.5.4",
         "rollup-plugin-visualizer": "^5.14.0",
         "sass": "~1.42.1",
+        "ssh2": "~1.17.0",
         "stylelint": "^15.11.0",
         "stylelint-config-prettier": "^9.0.5",
         "stylelint-config-standard": "~25.0.0",

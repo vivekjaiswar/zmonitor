@@ -3,8 +3,13 @@ const { parseTimeObject, parseTimeFromTimeObject, log, SQL_DATETIME_FORMAT } = r
 const { R } = require("redbean-node");
 const dayjs = require("dayjs");
 const Cron = require("croner");
+<<<<<<< HEAD
 const { ZMonitorServer } = require("../zmonitor-server");
 const apicache = require("../modules/apicache");
+=======
+const { UptimeKumaServer } = require("../uptime-kuma-server");
+const apicache = require("../utils/response-cache");
+>>>>>>> upstream/2.5.13
 
 class Maintenance extends BeanModel {
     /**
