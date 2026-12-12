@@ -1,0 +1,81 @@
+# Weekly: merge the newest stable Uptime Kuma release into a branch and open a PR.
+# Conflicts are committed with their markers so the PR shows exactly what needs a human.
+name: upstream-sync
+on:
+  schedule:
+    - cron: "0 3 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Merge latest Uptime Kuma release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add upstream https://github.com/louislam/uptime-kuma.git
+          git fetch -q --no-tags upstream '+refs/tags/*:refs/tags/upstream/*'
+
+          current="$(cat UPSTREAM_VERSION)"
+          latest="$(git tag -l 'upstream/*' | sed 's|upstream/||' | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -1)"
+          echo "current=$current latest=$latest"
+          if [ "$(printf '%s\n%s\n' "$current" "$latest" | sort -V | tail -1)" = "$current" ]; then
+            echo "Up to date."; exit 0
+          fi
+          branch="upstream-sync/$latest"
+          if git ls-remote --exit-code --heads origin "$branch" >/dev/null; then
+            echo "$branch already exists, waiting for review."; exit 0
+          fi
+
+          # ZMonitor began as a copy of $current with no shared history; until the first
+          # sync merge lands, tell git that copy descends from the upstream tag.
+          if ! git merge-base HEAD "upstream/$latest" >/dev/null; then
+            git replace --graft "$(git rev-list --max-parents=0 HEAD)" "upstream/$current"
+          fi
+
+          git checkout -b "$branch"
+          if git merge --no-edit --no-commit "upstream/$latest"; then conflicts=""; else conflicts="$(git diff --name-only --diff-filter=U)"; fi
+          # Upstream's own CI files are not ours, and GITHUB_TOKEN may not push workflow changes.
+          git rm -rq --cached --ignore-unmatch .github
+          git checkout HEAD -- .github
+          git clean -fdq .github
+          conflicts="$(echo "$conflicts" | grep -v '^\.github/' || true)"
+          echo "$latest" > UPSTREAM_VERSION
+          git add -A
+          git commit -q --no-edit -m "Merge Uptime Kuma $latest"
+          n="$(echo "$conflicts" | grep -c . || true)"
+
+          # PRs opened with GITHUB_TOKEN don't trigger pr-check, so test a clean merge here.
+          tests="not run: resolve the conflicts and push, which runs pr-check"
+          if [ "$n" -eq 0 ]; then
+            if npm ci --no-audit --no-fund && npm run build && npm run test-backend; then tests="passed"; else tests="**FAILED**, see this workflow run's log"; fi
+          fi
+          git push -q origin "$branch"
+          {
+            echo "Merges Uptime Kuma [$latest](https://github.com/louislam/uptime-kuma/releases/tag/$latest) (from $current)."
+            echo
+            if [ "$n" -gt 0 ]; then
+              echo "**$n files have conflict markers** (\`<<<<<<<\`). Resolve them on this branch, then let pr-check pass:"
+              echo "$conflicts" | sed 's/^/- `/; s/$/`/'
+            else
+              echo "Merged cleanly. Review the diff and pr-check before merging."
+            fi
+            echo
+            echo "Build and backend tests: $tests ([run log]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID))."
+            echo
+            echo "Merging this to main publishes the image; customer servers install it within a day."
+          } > body.md
+          gh pr create --base main --head "$branch" --title "Sync Uptime Kuma $latest ($n conflicts)" --body-file body.md $([ "$n" -gt 0 ] && echo --draft)

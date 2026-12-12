@@ -23,7 +23,7 @@ async function testMqtt(
     publishTopic = "test",
     conditions = null
 ) {
-    const hiveMQContainer = await new HiveMQContainer().start();
+    const hiveMQContainer = await new HiveMQContainer("hivemq/hivemq-ce:2026.5").start(); // default 2023.5 crashes on start (old JDK NPE)
     const connectionString = hiveMQContainer.getConnectionString();
     const mqttMonitorType = new MqttMonitorType();
     const monitor = {
