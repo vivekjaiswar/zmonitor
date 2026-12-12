@@ -1259,10 +1259,7 @@
     "Cloud ID": "Cloud ID",
     "See Jira Cloud Docs": "Jira Cloud ドキュメントを参照",
     "certHostnameMismatch": "証明書のホスト名がモニターのURLと一致しません。",
-<<<<<<< HEAD
-    "sipsakPingWarning": "SIP Options Pingモニターを使用するには、Dockerを使用せずにZMonitorをインストールし、さらにサーバーにSipsakクライアントをインストールする必要があります。"
-=======
-    "sipsakPingWarning": "SIP Options Pingモニターを使用するには、Dockerを使用せずにUptime Kumaをインストールし、さらにサーバーにSipsakクライアントをインストールする必要があります。",
+    "sipsakPingWarning": "SIP Options Pingモニターを使用するには、Dockerを使用せずにZMonitorをインストールし、さらにサーバーにSipsakクライアントをインストールする必要があります。",
     "Metadata": "メタデータ",
     "notificationHomeAutomation": "ホームオートメーション",
     "notificationOther": "その他",
@@ -1299,5 +1296,4 @@
     "disableSTARTTLSDescription": "STARTTLSをサポートしていないSMTPサーバーでは、このオプションを設定してください。これにより、暗号化されていないコネクションでメールが送信されます。",
     "Endpoint": "エンドポイント",
     "deleteMonitorsMsg": "選択した監視を削除してよろしいですか？"
->>>>>>> upstream/2.5.13
 }

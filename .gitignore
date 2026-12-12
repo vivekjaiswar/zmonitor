@@ -24,7 +24,6 @@ extra/exe-builder/obj
 
 .vs
 .vscode
-<<<<<<< HEAD
 *.tar.gz
 *.tar.gz
 
@@ -32,6 +31,4 @@ extra/exe-builder/obj
 /license-server/*.db
 /license-server/backups
 .gstack/
-=======
 .devcontainer
->>>>>>> upstream/2.5.13

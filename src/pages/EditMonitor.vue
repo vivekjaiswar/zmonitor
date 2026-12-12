@@ -492,10 +492,7 @@
                                     monitor.type === 'smtp' ||
                                     monitor.type === 'snmp' ||
                                     monitor.type === 'sip-options' ||
-<<<<<<< HEAD
-=======
                                     monitor.type === 'sftp' ||
->>>>>>> upstream/2.5.13
                                     monitor.type === 'ntp'
                                 "
                                 class="my-3"
@@ -708,10 +705,7 @@
                                     monitor.type === 'smtp' ||
                                     monitor.type === 'snmp' ||
                                     monitor.type === 'sip-options' ||
-<<<<<<< HEAD
-=======
                                     monitor.type === 'sftp' ||
->>>>>>> upstream/2.5.13
                                     monitor.type === 'ntp' ||
                                     (monitor.type === 'globalping' &&
                                         monitor.subtype === 'ping' &&
@@ -3482,10 +3476,7 @@ const monitorDefaults = {
     rabbitmqPassword: "",
     conditions: [],
     system_service_name: "",
-<<<<<<< HEAD
-=======
     sshAuthMethod: "password",
->>>>>>> upstream/2.5.13
     ntpStratumThreshold: 5,
     ntpTimeOffsetThreshold: 1000,
     ntpRootDispersionThreshold: 500,
@@ -3510,10 +3501,7 @@ export default {
     data() {
         return {
             minInterval: MIN_INTERVAL_SECOND,
-<<<<<<< HEAD
-=======
             pingPerRequestTimeoutMax: PING_PER_REQUEST_TIMEOUT_MAX,
->>>>>>> upstream/2.5.13
             processing: false,
             autoLocating: false,
             monitor: {
@@ -3958,12 +3946,8 @@ message HealthCheckResponse {
                 !this.monitor.port ||
                 this.monitor.port === "53" ||
                 this.monitor.port === "1812" ||
-<<<<<<< HEAD
-                this.monitor.port === "123"
-=======
                 this.monitor.port === "123" ||
                 this.monitor.port === "22"
->>>>>>> upstream/2.5.13
             ) {
                 if (this.monitor.type === "dns") {
                     this.monitor.port = "53";
@@ -3973,11 +3957,8 @@ message HealthCheckResponse {
                     this.monitor.port = "161";
                 } else if (this.monitor.type === "ntp") {
                     this.monitor.port = "123";
-<<<<<<< HEAD
-=======
                 } else if (this.monitor.type === "sftp") {
                     this.monitor.port = "22";
->>>>>>> upstream/2.5.13
                 } else if (this.monitor.type === "globalping" && this.monitor.subtype === "ping") {
                     this.monitor.port = "80";
                 } else {

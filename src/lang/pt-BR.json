@@ -1518,15 +1518,9 @@
     "discordUseMessageTemplate": "Use um modelo de mensagem personalizado",
     "discordMessageTemplate": "Modelo de mensagem",
     "discordMessageFormat": "Formato da mensagem",
-<<<<<<< HEAD
-    "discordMessageFormatNormal": "Normal (rich embeds)",
+    "discordMessageFormatNormal": "Normal (mensagens formatadas)",
     "discordUseMessageTemplateDescription": "Se ativada, a mensagem será enviada usando um modelo personalizado (LiquidJS). Deixe em branco para usar o formato padrão do ZMonitor.",
     "halopsa_field_title": "Título do alerta (sempre 'Alerta ZMonitor')",
-=======
-    "discordMessageFormatNormal": "Normal (mensagens formatadas)",
-    "discordUseMessageTemplateDescription": "Se ativada, a mensagem será enviada usando um modelo personalizado (LiquidJS). Deixe em branco para usar o formato padrão do Uptime Kuma.",
-    "halopsa_field_title": "Título do alerta (sempre 'Alerta Uptime Kuma')",
->>>>>>> upstream/2.5.13
     "halopsa_field_status": "Status do monitor: ATIVO, INATIVO, NOTIFICAÇÃO ou DESCONHECIDO",
     "halopsa_field_monitor": "Nome do monitor",
     "halopsa_field_message": "Mensagem de alerta completa com status e detalhes",

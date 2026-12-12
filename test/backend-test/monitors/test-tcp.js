@@ -91,33 +91,6 @@ describe("TCP Monitor", () => {
                 status: PENDING,
             };
 
-<<<<<<< HEAD
-        await retryExternalService(async () => {
-            await assert.rejects(tcpMonitor.check(monitor, heartbeat, {}), regex);
-        }, heartbeat);
-    });
-
-    test("check() sets status to UP when TLS certificate is valid (SSL)", async () => {
-        const tcpMonitor = new TCPMonitorType();
-
-        const monitor = {
-            hostname: "smtp.gmail.com",
-            port: 465,
-            smtpSecurity: "secure",
-            isEnabledExpiryNotification: () => true,
-            handleTlsInfo: async (tlsInfo) => {
-                return tlsInfo;
-            },
-        };
-
-        const heartbeat = {
-            msg: "",
-            status: PENDING,
-        };
-
-        await retryExternalService(async () => {
-=======
->>>>>>> upstream/2.5.13
             await tcpMonitor.check(monitor, heartbeat, {});
 
             assert.strictEqual(heartbeat.status, UP);

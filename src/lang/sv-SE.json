@@ -1198,11 +1198,7 @@
     "Number of retry attempts if webhook fails": "Antal återförsök (var 60–180:e sekund) om webhooken misslyckas.",
     "smsplanetApiDocs": "Detaljerad information om hur man hämtar API-tokens finns i {the_smsplanet_documentation}.",
     "wayToGetClickSMSIRTemplateID": "Din mall måste innehålla ett {uptkumaalert}-fält. Du kan skapa en ny mall {här}.",
-<<<<<<< HEAD
-    "webhookGetMethodDesc": "GET skickar data som frågeparametrar och tillåter inte konfigurering av en brödtext. Användbart för att utlösa ZMonitor Push-monitorer.",
-=======
-    "webhookGetMethodDesc": "GET skickar data som frågeparametrar och tillåter inte konfigurering av en brödtext. Användbart för att utlösa Uptime Kuma Push-övervakare.",
->>>>>>> upstream/2.5.13
+    "webhookGetMethodDesc": "GET skickar data som frågeparametrar och tillåter inte konfigurering av en brödtext. Användbart för att utlösa ZMonitor Push-övervakare.",
     "webhookPostMethodDesc": "POST fungerar bra för de flesta moderna HTTP-servrar.",
     "rabbitmqHelpText": "För att använda övervakaren måste du aktivera Management Plugin i din RabbitMQ-installation. För mer information, vänligen se {rabitmq_documentation}.",
     "deleteGroupMsg": "Är du säker på att du vill ta bort den här gruppen?",

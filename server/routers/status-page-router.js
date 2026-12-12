@@ -1,11 +1,6 @@
 let express = require("express");
-<<<<<<< HEAD
-const apicache = require("../modules/apicache");
-const { ZMonitorServer } = require("../zmonitor-server");
-=======
 const apicache = require("../utils/response-cache");
-const { UptimeKumaServer } = require("../uptime-kuma-server");
->>>>>>> upstream/2.5.13
+const { ZMonitorServer } = require("../zmonitor-server");
 const StatusPage = require("../model/status_page");
 const { allowDevAllOrigin, sendHttpError } = require("../util-server");
 const { R } = require("redbean-node");

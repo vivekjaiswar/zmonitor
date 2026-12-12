@@ -994,11 +994,7 @@
     "slackUseTemplate": "Use custom message template",
     "slackUseTemplateDescription": "If enabled, the message will be sent using a custom template. You can use Liquid templating to include monitor group information via monitorJSON.path or monitorJSON.pathName.",
     "aboutChannelName": "Enter the channel name on {0} Channel Name field if you want to bypass the Webhook channel. Ex: #other-channel",
-<<<<<<< HEAD
     "aboutKumaURL": "If you leave the ZMonitor URL field blank, it will default to the Project GitHub page.",
-=======
-    "aboutKumaURL": "If you leave the Uptime Kuma URL field blank, it will default to the Project GitHub page.",
->>>>>>> upstream/2.5.13
     "smtpAdditionalHeadersTitle": "Additional Headers",
     "smtpAdditionalHeadersDesc": "Please refer to the Nodemailer Custom Headers {0} for usage.",
     "smtpDkimSettings": "DKIM Settings",
@@ -1146,14 +1142,10 @@
     "ntfyUseTemplateDescription": "Enable this to customize notification titles and messages using LiquidJS templating",
     "ntfyCustomTitle": "Custom Title Template",
     "ntfyCustomMessage": "Custom Message Template",
-<<<<<<< HEAD
     "ntfyNotificationTemplateFallback": "Leave blank to use the default ZMonitor format",
-=======
-    "ntfyNotificationTemplateFallback": "Leave blank to use the default Uptime Kuma format",
     "Device ID or Group ID": "Device ID or Group ID",
     "notifyAppDeviceIdDescription": "The Device ID from the Notify! app, or a Group ID to alert every device in a group at once.",
     "notifyAppSetup": "Open Notify! and find your Device ID and token under Settings. No account is required. Learn more at {0}.",
->>>>>>> upstream/2.5.13
     "telnyxApiKey": "API Key (V2)",
     "telnyxApiKeyHelptext": "Your Telnyx V2 API key from the Telnyx Portal under API Keys",
     "telnyxPhoneNumber": "From Number",
@@ -1682,7 +1674,6 @@
     "Never": "Never",
     "Json Query": "Json Query",
     "PM2 Process": "PM2 Process",
-    "Refresh": "Refresh",
     "Select PM2 process": "Select PM2 process",
     "playground": "playground",
     "Check Type": "Check Type",
@@ -1735,7 +1726,6 @@
     "VKTeams Use Template": "Use custom message template",
     "VKTeams Use Template Description": "If enabled, the message will be sent using a custom template.",
     "VKTeams Template Format Description": "For message styling, VKTeams supports plain text, MarkdownV2, and HTML formatting.",
-<<<<<<< HEAD
     "Branding": "Branding",
     "Application Name": "Application Name",
     "Logo": "Logo",
@@ -1744,8 +1734,7 @@
     "brandingAppNameDescription": "Shown in the header and browser tab. Leave blank to use the default name.",
     "brandingLogoDescription": "Click the logo to upload a replacement. Leave unset to use the default logo.",
     "Brand Color": "Brand Color",
-    "brandingColorDescription": "Used for buttons, links, and highlights throughout this instance. Leave unset to use the default ZMonitor blue."
-=======
+    "brandingColorDescription": "Used for buttons, links, and highlights throughout this instance. Leave unset to use the default ZMonitor blue.",
     "milkyHttpAddress": "Milky HTTP Address(Without the '/api' suffix)",
     "milkyMessageType": "Milky Message Type",
     "milkyGroupMessage": "Group",
@@ -1762,5 +1751,4 @@
     "Amoot SMS pattern help": "Enter the Pattern Code ID from your Amoot SMS panel. {0}",
     "Create an Amoot SMS pattern": "Create an Amoot SMS pattern",
     "Use Own Line for Pattern": "Use Own Line for Pattern"
->>>>>>> upstream/2.5.13
 }

@@ -217,11 +217,7 @@ exports.kafkaProducerAsync = function (brokers, topic, message, options = {}, sa
             interval = 20,
             allowAutoTopicCreation = false,
             ssl = false,
-<<<<<<< HEAD
             clientId = "ZMonitor",
-=======
-            clientId = "Uptime-Kuma",
->>>>>>> upstream/2.5.13
             connectionTimeout = 1,
         } = options;
 

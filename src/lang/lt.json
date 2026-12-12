@@ -1580,11 +1580,7 @@
     "GRPC Options": "GRPC parinktys",
     "mariadbSocketPathDetectedHelptext": "Jungiamasi prie duomenų bazės taip, kaip nurodyta per {0} aplinkos kintamąjį.",
     "halopsa_payload_desc": "Į jūsų Halo PSA webhook siunčiami šie laukai:",
-<<<<<<< HEAD
     "halopsa_field_title": "Įspėjimo pavadinimas (visada „ZMonitor Alert“)",
-    "mtls-auth-server-key-label": "Raktas"
-=======
-    "halopsa_field_title": "Įspėjimo pavadinimas (visada „Uptime Kuma Alert“)",
     "mtls-auth-server-key-label": "Raktas",
     "Connection Timeout": "Prisijungimo laukimo laikas",
     "Bearer Token": "Bearer prieigos raktas",
@@ -1683,5 +1679,4 @@
     "smsgatewayUrlHelptext": "Jūsų SMS šliuzo bazinis URL be API kelio.",
     "smsgatewayTo": "Telefono numeris (-iai)",
     "smsgatewayToHelptext": "Kableliais atskirtas gavėjų telefono numerių sąrašas tarptautiniu formatu (pvz., +15551234567)"
->>>>>>> upstream/2.5.13
 }

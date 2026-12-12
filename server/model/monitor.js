@@ -48,13 +48,8 @@ const { Notification } = require("../notification");
 const { Proxy } = require("../proxy");
 const { demoMode } = require("../config");
 const version = require("../../package.json").version;
-<<<<<<< HEAD
-const apicache = require("../modules/apicache");
-const { ZMonitorServer } = require("../zmonitor-server");
-=======
 const apicache = require("../utils/response-cache");
-const { UptimeKumaServer } = require("../uptime-kuma-server");
->>>>>>> upstream/2.5.13
+const { ZMonitorServer } = require("../zmonitor-server");
 const { DockerHost } = require("../docker");
 const jwt = require("jsonwebtoken");
 const crypto = require("crypto");
@@ -208,10 +203,7 @@ class Monitor extends BeanModel {
             snmpOid: this.snmpOid,
             jsonPathOperator: this.jsonPathOperator,
             snmpVersion: this.snmpVersion,
-<<<<<<< HEAD
             snmpMode: this.snmpMode,
-=======
->>>>>>> upstream/2.5.13
             snmpV3Username: this.snmp_v3_username,
             smtpSecurity: this.smtpSecurity,
             rabbitmqNodes: JSON.parse(this.rabbitmqNodes),

@@ -723,11 +723,7 @@
     "Remove domain": "Poista verkkotunnus '{0}'",
     "ntfyPriorityHelptextAllEvents": "Kaikki tapahtumat lähetetään korkeimmalla prioriteetilla",
     "Press Enter to add broker": "Paina Enter lisätäksesi välittäjän",
-<<<<<<< HEAD
-    "wayToGetFlashDutyKey": "Mene 'Channel -> (Select a Channel) -> Integrations -> Add a new integration' -sivulle, lisää 'ZMonitor' saadaksesi push-osoitteen ja kopioi 'Integration Key' osoitteesta. Lisätietoja saat vierailemalla",
-=======
-    "wayToGetFlashDutyKey": "Integroi Uptime Kuma Flashdutyyn seuraavasti: siirry kohtaan Channels > valitse kanava > Integrations > Add a new integration, valitse Uptime Kuma ja kopioi Push URL -osoite.",
->>>>>>> upstream/2.5.13
+    "wayToGetFlashDutyKey": "Integroi ZMonitor Flashdutyyn seuraavasti: siirry kohtaan Channels > valitse kanava > Integrations > Add a new integration, valitse ZMonitor ja kopioi Push URL -osoite.",
     "Saved.": "Tallennettu.",
     "receiverInfoSevenIO": "Jos vastaanottajan numero ei ole Saksassa, sinun täytyy lisätä maakoodi numeron eteen (esim. Yhdysvaltojen maakoodille 1 käytä muotoa 117612121212 - ei muotoa 017612121212)",
     "gtxMessagingFromHint": "Matkapuhelimissa vastaanottajat näkevät TPOA:n viestin lähettäjänä. Sallittu on korkeintaan 11 aakkosnumeerista merkkiä, lyhytkoodi, paikallinen pitkä koodi tai kansainväliset numerot ({e164}, {e212} or {e214})",

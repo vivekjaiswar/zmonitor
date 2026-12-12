@@ -1,5 +1,4 @@
 <template>
-<<<<<<< HEAD
     <div class="login-shell">
         <div class="login-brand">
             <div class="grid-bg" aria-hidden="true"></div>
@@ -17,26 +16,9 @@
         <div class="login-form-side">
             <div class="dot-bg" aria-hidden="true"></div>
             <div class="form shadow-box">
-                <form @submit.prevent="submit">
+                <form aria-label="Login Form" @submit.prevent="submit">
                     <h1 class="title">{{ $t("Login") }}</h1>
                     <p class="sub">{{ $t("loginWelcomeBack") }}</p>
-=======
-    <div class="form-container">
-        <div class="form">
-            <form aria-label="Login Form" class="pt-3" @submit.prevent="submit">
-                <div v-if="!tokenRequired" class="form-floating">
-                    <input
-                        id="floatingInput"
-                        v-model="username"
-                        type="text"
-                        class="form-control"
-                        placeholder="Username"
-                        autocomplete="username"
-                        required
-                    />
-                    <label for="floatingInput">{{ $t("Username") }}</label>
-                </div>
->>>>>>> upstream/2.5.13
 
                     <div v-if="!tokenRequired" class="form-floating">
                         <input

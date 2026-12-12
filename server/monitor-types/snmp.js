@@ -65,9 +65,15 @@ class SNMPMonitorType extends MonitorType {
             // (auth/priv protocols, passwords), validation, secure storage,
             // and database migrations, which is intentionally left for
             // a follow-up PR to keep this change scoped.
-            sessionOptions.securityLevel = snmp.SecurityLevel.noAuthNoPriv;
-            sessionOptions.username = monitor.snmp_v3_username;
-            return snmp.createV3Session(monitor.hostname, monitor.snmp_v3_username, sessionOptions);
+            // net-snmp takes the v3 user as an object; a bare string leaves user.name undefined.
+            return snmp.createV3Session(
+                monitor.hostname,
+                {
+                    name: monitor.snmp_v3_username,
+                    level: snmp.SecurityLevel.noAuthNoPriv,
+                },
+                sessionOptions
+            );
         }
 
         return snmp.createSession(monitor.hostname, monitor.radiusPassword, sessionOptions);
@@ -82,37 +88,7 @@ class SNMPMonitorType extends MonitorType {
     async checkOid(monitor, heartbeat) {
         let session;
         try {
-<<<<<<< HEAD
             session = this.createSession(monitor);
-=======
-            const sessionOptions = {
-                port: monitor.port || "161",
-                retries: monitor.maxretries,
-                timeout: monitor.timeout * 1000,
-                version: snmp.Version[monitor.snmpVersion],
-            };
-
-            if (monitor.snmpVersion === "3") {
-                if (!monitor.snmp_v3_username) {
-                    throw new Error("SNMPv3 username is required");
-                }
-                // SNMPv3 currently defaults to noAuthNoPriv.
-                // Supporting authNoPriv / authPriv requires additional inputs
-                // (auth/priv protocols, passwords), validation, secure storage,
-                // and database migrations, which is intentionally left for
-                // a follow-up PR to keep this change scoped.
-                session = snmp.createV3Session(
-                    monitor.hostname,
-                    {
-                        name: monitor.snmp_v3_username,
-                        level: snmp.SecurityLevel.noAuthNoPriv,
-                    },
-                    sessionOptions
-                );
-            } else {
-                session = snmp.createSession(monitor.hostname, monitor.radiusPassword, sessionOptions);
-            }
->>>>>>> upstream/2.5.13
 
             // Handle errors during session creation
             session.on("error", (error) => {

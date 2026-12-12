@@ -32,7 +32,6 @@ describe("Domain Expiry", () => {
         await testDb.destroy();
     });
 
-<<<<<<< HEAD
     test("getExpiryDate() returns correct expiry date for .wiki domain with no A record", async (t) => {
         const d = DomainExpiry.createByName("google.wiki");
         const expiry = await d.getExpiryDate();
@@ -43,13 +42,6 @@ describe("Domain Expiry", () => {
         }
         // Live RDAP data: the date moves on every renewal, so check it is a real future date.
         assert.ok(expiry instanceof Date && expiry > new Date(), `expected a future Date, got ${expiry}`);
-=======
-    test("getExpiryDate() returns correct expiry date for .wiki domain with no A record", async () => {
-        await retryExternalService(async () => {
-            const d = DomainExpiry.createByName("google.wiki");
-            assert.deepEqual(await d.getExpiryDate(), new Date("2026-11-26T23:59:59.000Z"));
-        });
->>>>>>> upstream/2.5.13
     });
 
     describe("checkSupport()", () => {
