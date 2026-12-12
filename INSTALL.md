@@ -49,6 +49,11 @@ Invoke-WebRequest -Uri "https://raw.githubusercontent.com/vivekjaiswar/zmonitor/
 
 Optional parameters, e.g. `.\install-zmonitor.ps1 -Port 8080 -InstallDir "D:\zmonitor"`.
 
+It also registers a daily `ZMonitor Update` scheduled task (around 03:00) that works like the
+Linux auto-update below. Turn it off with `Disable-ScheduledTask -TaskName 'ZMonitor Update'`.
+The task runs as SYSTEM, so it needs a Docker engine that runs without a logged-in user
+(Docker Engine, not Docker Desktop).
+
 > **Note:** this path is newer and hasn't been battle-tested across the range
 > of Windows Server configurations the way the Linux installer has. Please
 > verify it end-to-end before relying on it for a real customer install.

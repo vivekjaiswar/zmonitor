@@ -75,6 +75,13 @@ if (-not $dockerWorks) {
 
 Write-Host "Docker is installed and running: $(docker --version)"
 
+$portInUse = Get-NetTCPConnection -LocalPort $Port -State Listen -ErrorAction SilentlyContinue
+$portIsOurs = docker ps --filter "name=^zmonitor$" --format "{{.Ports}}" 2>$null | Select-String -SimpleMatch ":$Port->"
+if ($portInUse -and -not $portIsOurs) {
+    Write-Host "ERROR: port $Port is already in use. Re-run with a free port, e.g. .\install-zmonitor.ps1 -Port 3011" -ForegroundColor Red
+    exit 1
+}
+
 Log "Setting up $InstallDir ..."
 New-Item -ItemType Directory -Force -Path $DataDir | Out-Null
 
@@ -97,6 +104,59 @@ docker compose -f $ComposeFile pull
 
 Log "Starting ZMonitor..."
 docker compose -f $ComposeFile up -d
+
+Log "Installing daily auto-update (turn off: Disable-ScheduledTask -TaskName 'ZMonitor Update')..."
+# Same steps as zmonitor-update on Linux: back up data, switch image, roll back if not healthy in 10 minutes.
+$updateScript = Join-Path $InstallDir "zmonitor-update.ps1"
+$updateContent = @'
+$Dir = "__INSTALL_DIR__"
+$Compose = Join-Path $Dir "compose.yaml"
+$Data = Join-Path $Dir "data"
+$Backup = Join-Path $Dir "data.pre-update"
+$BadFile = Join-Path $Dir ".bad-image"
+$Image = (Select-String -Path $Compose -Pattern '^\s*image:\s*(\S+)').Matches[0].Groups[1].Value
+
+$old = docker inspect -f '{{.Image}}' zmonitor
+if ($LASTEXITCODE -ne 0) { Write-Output "ZMonitor container not found."; exit 1 }
+docker compose -f $Compose pull -q
+if ($LASTEXITCODE -ne 0) { Write-Output "Pull failed; keeping the current version."; exit 1 }
+$new = docker image inspect -f '{{.Id}}' $Image
+if ($new -eq $old) { Write-Output "Already up to date."; exit 0 }
+if ((Test-Path $BadFile) -and ((Get-Content $BadFile) -eq $new)) {
+    docker tag $old $Image
+    Write-Output "Skipping $new : it failed its health check before."; exit 0
+}
+
+Write-Output "Updating to $new ..."
+docker compose -f $Compose stop
+if (Test-Path $Backup) { Remove-Item -Recurse -Force $Backup }
+Copy-Item -Recurse $Data $Backup
+docker compose -f $Compose up -d
+
+for ($i = 0; $i -lt 60; $i++) {
+    $status = docker inspect -f '{{.State.Health.Status}}' zmonitor
+    if ($status -eq "healthy") { Write-Output "Updated."; exit 0 }
+    if ($status -eq "unhealthy") { break }
+    Start-Sleep -Seconds 10
+}
+
+Write-Output "New image did not become healthy; rolling back."
+Set-Content -Path $BadFile -Value $new
+docker compose -f $Compose stop
+Remove-Item -Recurse -Force $Data
+Move-Item $Backup $Data
+docker tag $old $Image
+docker compose -f $Compose up -d
+exit 1
+'@
+Set-Content -Path $updateScript -Value $updateContent.Replace("__INSTALL_DIR__", $InstallDir) -Encoding UTF8
+
+# Register only on first install, so a customer who disabled the task stays opted out after re-running this script.
+if (-not (Get-ScheduledTask -TaskName "ZMonitor Update" -ErrorAction SilentlyContinue)) {
+    $action = New-ScheduledTaskAction -Execute "powershell.exe" -Argument "-NoProfile -ExecutionPolicy Bypass -File `"$updateScript`""
+    $trigger = New-ScheduledTaskTrigger -Daily -At 3am -RandomDelay (New-TimeSpan -Hours 1)
+    Register-ScheduledTask -TaskName "ZMonitor Update" -Action $action -Trigger $trigger -User "SYSTEM" -RunLevel Highest | Out-Null
+}
 
 Log "Waiting for ZMonitor to become healthy..."
 $healthy = $false

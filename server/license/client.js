@@ -36,7 +36,7 @@ let checkInTimer = null;
  * firewall can't reset or extend it (CM-Eng-2). Retries are a no-op for
  * this clock by construction, not by a separate rule to remember.
  * @param {?object} claims Decoded+verified token claims, or null if none cached yet
- * @param {Date} [now] Injectable for tests
+ * @param {Date} now Injectable for tests; defaults to the current time
  * @returns {"VALID"|"GRACE_PERIOD"|"SOFT_LOCKED"} Current license state
  */
 function computeState(claims, now = new Date()) {
@@ -59,6 +59,10 @@ function computeState(claims, now = new Date()) {
     return "SOFT_LOCKED";
 }
 
+/**
+ * This install's stable ID, created on first use and stored in settings.
+ * @returns {Promise<string>} Install UUID
+ */
 async function getOrCreateInstallId() {
     let installId = await Settings.get("licenseInstallId");
     if (!installId) {
@@ -140,11 +144,19 @@ async function getStatus() {
     };
 }
 
+/**
+ * Check in now, then every CHECK_IN_INTERVAL_MS.
+ * @returns {void}
+ */
 function startCheckInLoop() {
     checkIn(); // fire immediately on boot, then on the interval
     checkInTimer = setInterval(checkIn, CHECK_IN_INTERVAL_MS);
 }
 
+/**
+ * Stop the periodic check-in started by startCheckInLoop().
+ * @returns {void}
+ */
 function stopCheckInLoop() {
     clearInterval(checkInTimer);
 }
