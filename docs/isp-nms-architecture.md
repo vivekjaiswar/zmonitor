@@ -9,7 +9,7 @@ Generated 2026-09-10, updated 2026-09-10 (synced to the expanded production-read
 - **Database**: SQLite (`db/kuma.db`), 41 ordered Knex migrations, a legacy raw-SQL patch system now retired in favor of Knex.
 - **Scheduling**: two independent mechanisms — `server/jobs.js` (croner, for periodic maintenance jobs like data retention) and `Monitor.start()`/`beat()` in `server/model/monitor.js` (per-monitor recursive `setTimeout` loop, one per active monitor).
 - **Deployment**: multi-stage Docker build (`docker/dockerfile`), one-command install scripts for Linux (Docker+Nginx+Certbot) and Windows (Docker only).
-- **Licensing**: a separate microservice (`license-server/`, its own Express+SQLite app) issuing signed JWTs to the main app's embedded client (`server/license/client.js`) — fail-open by design, currently gates nothing but a UI banner.
+- **Licensing**: removed — ZMonitor is MIT open source with no licence check.
 
 This is a real, structured application — not a prototype. Per the audit (§1-2), most of the foundation is directly reusable.
 
@@ -36,7 +36,6 @@ server.js ── inline socket.on() handlers      server/routers/*.js (api-route
    │
    └─→ Knex/RedBean → SQLite (db/kuma.db)
 
-license-server/ (separate process) ←── periodic check-in ── server/license/client.js
 ```
 
 There is no message queue, no separate worker process, and no distributed collector — polling, dispatch, and notification all happen in the single Node.js process, isolated per-monitor by independent `setTimeout` loops (a failure in one monitor's check does not block another's — confirmed in the audit, this already satisfies the spec's "one device failure must never crash the entire polling system" requirement).

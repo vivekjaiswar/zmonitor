@@ -12,24 +12,6 @@
             </div>
         </div>
 
-        <div
-            v-if="$root.isAdmin && licenseStatus && (licenseStatus.state !== 'VALID' || licenseStatus.staleNeverCheckedIn)"
-            class="license-banner"
-            :class="licenseStatus.staleNeverCheckedIn ? 'never_checked_in' : licenseStatus.state.toLowerCase()"
-        >
-            <div class="container-fluid">
-                <template v-if="licenseStatus.staleNeverCheckedIn">
-                    {{ $t("licenseNeverCheckedIn") }}
-                </template>
-                <template v-else-if="licenseStatus.state === 'GRACE_PERIOD'">
-                    {{ $t("licenseGracePeriod") }}
-                </template>
-                <template v-else>
-                    {{ $t("licenseSoftLocked") }}
-                </template>
-            </div>
-        </div>
-
         <!-- Desktop: persistent top nav bar (brand + nav links + search + profile).
              Replaces the earlier header+collapsible-sidebar shell - approved via
              /plan-design-review, 2026-09-27 (docs/isp-nms-frontend-redesign.md). -->
@@ -227,7 +209,6 @@ export default {
             toastContainer: null,
             numActiveToasts: 0,
             toastContainerObserver: null,
-            licenseStatus: null,
             globalSearchText: "",
             // Tablet/narrow-desktop nav drawer toggle (below ~900px) - see
             // the topnav-hamburger comment in the template.
@@ -272,17 +253,6 @@ export default {
         },
     },
 
-    watch: {
-        // mounted() can fire before the socket finishes auth-ing (see the
-        // allowLoginDialog comment in mixins/socket.js for the same race) -
-        // catch the case where login completes after Layout already mounted.
-        "$root.isAdmin"(isAdmin) {
-            if (isAdmin) {
-                this.fetchLicenseStatus();
-            }
-        },
-    },
-
     mounted() {
         this.toastContainer = document.querySelector(".bottom-right.toast-container");
 
@@ -297,10 +267,6 @@ export default {
 
         if (this.toastContainer != null) {
             this.toastContainerObserver.observe(this.toastContainer, { childList: true });
-        }
-
-        if (this.$root.isAdmin) {
-            this.fetchLicenseStatus();
         }
 
         window.addEventListener("keydown", this.onGlobalSearchShortcut);
@@ -318,14 +284,6 @@ export default {
          */
         clearToasts() {
             toast.clear();
-        },
-
-        fetchLicenseStatus() {
-            this.$root.getSocket().emit("getLicenseStatus", (res) => {
-                if (res.ok) {
-                    this.licenseStatus = res;
-                }
-            });
         },
 
         /**
@@ -638,24 +596,6 @@ $topnav-collapse-breakpoint: 900px;
     position: fixed;
     width: 100%;
     z-index: 99999;
-}
-
-.license-banner {
-    padding: 5px;
-    color: white;
-    text-align: center;
-
-    &.grace_period {
-        background-color: darkorange;
-    }
-
-    &.soft_locked {
-        background-color: crimson;
-    }
-
-    &.never_checked_in {
-        background-color: #6c757d;
-    }
 }
 
 // Profile Pic Button with Dropdown
