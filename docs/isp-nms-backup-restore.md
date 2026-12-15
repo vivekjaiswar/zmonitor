@@ -30,12 +30,12 @@ ZMonitor has two independent backup paths that cover different things. Neither i
 
 ### 2. Raw database file backup (disaster recovery)
 
-**What it covers:** everything — the full SQLite database (`db/kuma.db` in production, or the configured `DATA_DIR`), including users, RBAC grants, settings, full heartbeat/uptime history. This is the actual disaster-recovery path; the JSON export above is not a substitute for it.
+**What it covers:** everything — the full database inside `DATA_DIR` (SQLite `kuma.db`, or `mariadb/` + `db-config.json` when using embedded MariaDB), including users, RBAC grants, settings, full heartbeat/uptime history. This is the actual disaster-recovery path; the JSON export above is not a substitute for it.
 
 **Procedure (manual, not yet automated by this project):**
-1. Stop the ZMonitor process (or accept a brief write-consistency risk if backing up while running — SQLite handles concurrent reads reasonably but a stop-first backup is safer).
-2. Copy the SQLite file (and its `-wal`/`-shm` companion files if present) to backup storage.
-3. To restore: stop ZMonitor, replace the database file with the backup copy, restart, confirm the application starts and monitors/users appear as expected.
+1. Stop the ZMonitor process before copying (mandatory for embedded MariaDB and strongly recommended for SQLite so files flush cleanly; preserve ownership with `tar -czpf`).
+2. Archive or copy `DATA_DIR` (or the SQLite file plus `-wal`/`-shm`, or `mariadb/` + `db-config.json`) to backup storage.
+3. To restore: stop ZMonitor, restore `DATA_DIR` (`tar -xzpf`), restart, confirm the application starts and monitors/users appear as expected.
 
 ## What's been verified this session, and what hasn't
 
