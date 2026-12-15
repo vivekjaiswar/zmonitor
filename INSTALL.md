@@ -82,6 +82,8 @@ Environment variables you can set before running the script:
 
 The script is safe to re-run — running it again pulls the latest image and
 recreates the container in place, so it also doubles as the upgrade command.
+When upgrading an older install, re-download `install-zmonitor.sh` first so you
+get the auto-updater setup, and take a stopped backup (below) beforehand.
 
 ## Automatic updates
 
@@ -108,15 +110,20 @@ docker logs zmonitor      # tail startup logs
 
 ## Backup
 
-All monitor data lives in the data directory (default `/opt/zmonitor/data`):
+All monitor data lives in the data directory (default `/opt/zmonitor/data`,
+including `mariadb/` when using embedded MariaDB). Stop ZMonitor first so the
+database flushes cleanly, and preserve ownership with `-p`:
 
 ```bash
-tar -czvf zmonitor-data-backup-$(date +%F).tar.gz -C /opt/zmonitor data
+cd /opt/zmonitor && docker compose stop
+tar -czpf zmonitor-data-backup-$(date +%F).tar.gz -C /opt/zmonitor data
+cd /opt/zmonitor && docker compose up -d
 ```
 
 ## Restore
 
 ```bash
-tar -xzvf zmonitor-data-backup-<date>.tar.gz -C /opt/zmonitor
+cd /opt/zmonitor && docker compose stop
+tar -xzpf zmonitor-data-backup-<date>.tar.gz -C /opt/zmonitor
 cd /opt/zmonitor && docker compose up -d
 ```
