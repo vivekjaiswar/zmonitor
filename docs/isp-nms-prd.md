@@ -15,7 +15,7 @@ This document does not repeat those four in full — it's the product-requiremen
 
 **Product:** ZMonitor — an ISP Network Management and Network Assurance Platform.
 **Company:** ZennialHub Technologies.
-**Current state:** a live, shipping product (v2.8.0) — a customized fork of Uptime Kuma, already carrying real ISP-specific work (SNMP monitoring, RBAC, a geo-status map, licensing). Not a greenfield build.
+**Current state:** a live, shipping product (v2.8.0) — a customized fork of Uptime Kuma, already carrying real ISP-specific work (SNMP monitoring, RBAC, a geo-status map). Not a greenfield build.
 **Direction:** evolve the existing product into a production-grade ISP-first NMS. Remove/deprecate generic website-monitoring surface area over time; do not rewrite the stack.
 
 **The differentiator**, unchanged from the original spec and the approved design doc: answer not just "is it up," but *what failed, what depends on it, who's affected, and is there already one incident tracking it* — instead of an alert per affected device.
@@ -25,7 +25,7 @@ This document does not repeat those four in full — it's the product-requiremen
 | Role | Who | Primary need |
 |---|---|---|
 | NOC engineer (read-only today, "employee" role) | Front-line monitoring staff at an ISP customer | See device/customer status, drill from "OLT down" to "which customers," without seeing device credentials they don't need |
-| Admin | ISP customer's technical lead or ZennialHub-managed account | Full device management, credential configuration, RBAC, licensing |
+| Admin | ISP customer's technical lead or ZennialHub-managed account | Full device management, credential configuration, RBAC |
 | ZennialHub (platform operator) | Internal | Multi-install visibility (Fleet Admin portal — separate, already-tracked TODO, not in this PRD's scope) |
 
 No end-subscriber-facing UI is in scope for this phase (no customer self-service portal).

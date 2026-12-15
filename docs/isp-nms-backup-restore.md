@@ -10,7 +10,7 @@ ZMonitor has two independent backup paths that cover different things. Neither i
 
 **What it covers:** monitors and notifications, scoped to the logged-in user (`WHERE user_id = ?` — confirmed in `server/server.js`'s `uploadBackup` handler). Tags travel embedded inside each monitor's own JSON (`Monitor.toJSON()`'s `tags` field), not as a separate top-level list.
 
-**What it does NOT cover:** users/accounts, RBAC role assignments and tag/monitor access grants, application settings, licensing state, maintenance windows, audit history, heartbeat/uptime history. A restore from this JSON file recreates monitor *definitions* and notification *configs* — it does not reconstruct the rest of the application state.
+**What it does NOT cover:** users/accounts, RBAC role assignments and tag/monitor access grants, application settings, maintenance windows, audit history, heartbeat/uptime history. A restore from this JSON file recreates monitor *definitions* and notification *configs* — it does not reconstruct the rest of the application state.
 
 **Credential handling — known limitation, not new:** an admin's export includes full plaintext credentials (SNMP community strings, device passwords, API tokens — the same fields `docs/isp-nms-component-audit.md` §0.2 flagged, now correctly withheld from read-only accounts per the credential-isolation fix, but still present in an admin's own export since that's what lets a restore recreate working monitors). A downloaded backup JSON file is therefore sensitive and should be handled like a credentials file, not a casual export — store and transmit it accordingly.
 
@@ -30,14 +30,12 @@ ZMonitor has two independent backup paths that cover different things. Neither i
 
 ### 2. Raw database file backup (disaster recovery)
 
-**What it covers:** everything — the full SQLite database (`db/kuma.db` in production, or the configured `DATA_DIR`), including users, RBAC grants, settings, licensing state, full heartbeat/uptime history. This is the actual disaster-recovery path; the JSON export above is not a substitute for it.
+**What it covers:** everything — the full SQLite database (`db/kuma.db` in production, or the configured `DATA_DIR`), including users, RBAC grants, settings, full heartbeat/uptime history. This is the actual disaster-recovery path; the JSON export above is not a substitute for it.
 
 **Procedure (manual, not yet automated by this project):**
 1. Stop the ZMonitor process (or accept a brief write-consistency risk if backing up while running — SQLite handles concurrent reads reasonably but a stop-first backup is safer).
 2. Copy the SQLite file (and its `-wal`/`-shm` companion files if present) to backup storage.
 3. To restore: stop ZMonitor, replace the database file with the backup copy, restart, confirm the application starts and monitors/users appear as expected.
-
-**Separately, the license server has its own working backup mechanism** — `license-server/` runs a daily cron job backing up `license.db` (confirmed live and running in this environment — 35+ consecutive daily entries in its log before that log was cleaned up as part of this session's housekeeping). This is scoped to the license server only, not the main application database.
 
 ## What's been verified this session, and what hasn't
 
