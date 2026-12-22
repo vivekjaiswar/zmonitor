@@ -219,6 +219,7 @@ export default {
     from {
         transform: translate(-4%, -2%);
     }
+
     to {
         transform: translate(4%, 4%);
     }

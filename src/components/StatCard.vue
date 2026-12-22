@@ -76,12 +76,15 @@ export default {
 .stat-card-up .stat-card-value {
     color: $success;
 }
+
 .stat-card-down .stat-card-value {
     color: $danger;
 }
+
 .stat-card-warn .stat-card-value {
     color: $warning;
 }
+
 .stat-card-neutral .stat-card-value {
     color: $secondary-text;
 

@@ -226,6 +226,7 @@ let logDirEnsured = false;
  * @returns {string} Path to the log directory
  */
 export function getLogDir(): string {
+    // eslint-disable-next-line @typescript-eslint/no-var-requires -- node-only, loaded lazily so the browser bundle never pulls it in
     const path = require("path");
     const dataDir = process.env.DATA_DIR || "./data/";
     return path.join(dataDir, "logs");
@@ -239,7 +240,9 @@ export function getLogDir(): string {
  * @returns {void}
  */
 function rotateLogFile(dir: string, filePath: string): void {
+    // eslint-disable-next-line @typescript-eslint/no-var-requires -- node-only, loaded lazily so the browser bundle never pulls it in
     const fs = require("fs");
+    // eslint-disable-next-line @typescript-eslint/no-var-requires -- node-only, loaded lazily so the browser bundle never pulls it in
     const path = require("path");
 
     const oldestPath = path.join(dir, `app.log.${LOG_MAX_FILES}`);
@@ -296,7 +299,9 @@ function formatLogFileLine(module: string, level: LogLevel, msg: unknown[]): str
  */
 function appendToLogFile(line: string): void {
     try {
+        // eslint-disable-next-line @typescript-eslint/no-var-requires -- node-only, loaded lazily so the browser bundle never pulls it in
         const fs = require("fs");
+        // eslint-disable-next-line @typescript-eslint/no-var-requires -- node-only, loaded lazily so the browser bundle never pulls it in
         const path = require("path");
         const dir = getLogDir();
 
