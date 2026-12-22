@@ -1,0 +1,19 @@
+name: pr-permission-test
+on:
+  push:
+    branches: [test/actions-pr-permission]
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Open and close a draft PR with GITHUB_TOKEN (same call as upstream-sync)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          url=$(gh pr create --base main --head test/actions-pr-permission --draft --title "Test: Actions can open PRs (auto-closed)" --body "Temporary check for upstream-sync. Closed automatically.")
+          echo "Created $url"
+          gh pr close "$url" --delete-branch --comment "Permission verified; closing."
