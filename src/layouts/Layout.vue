@@ -17,7 +17,7 @@
              /plan-design-review, 2026-09-27 (docs/isp-nms-frontend-redesign.md). -->
         <template v-if="!$root.isMobile">
             <header v-if="$root.loggedIn" class="app-header">
-                <router-link to="/map" class="app-header-brand">
+                <router-link to="/dashboard" class="app-header-brand">
                     <img class="brand-icon" width="28" height="28" :src="appLogoUrl" />
                     <span class="title">{{ appName }}</span>
                 </router-link>
