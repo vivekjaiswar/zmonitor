@@ -303,9 +303,11 @@ export default {
          * @returns {void}
          */
         updatePerPage() {
-            const tableContainer = this.$refs.tableContainer;
-            const tableContainerHeight = tableContainer.offsetHeight;
-            const availableHeight = window.innerHeight - tableContainerHeight;
+            const el = this.$refs.tableContainer?.$el;
+            if (!el || !el.offsetHeight) {
+                return;
+            }
+            const availableHeight = window.innerHeight - el.offsetHeight;
             const additionalPerPage = Math.floor(availableHeight / 58);
 
             if (additionalPerPage > 0) {
@@ -362,6 +364,10 @@ export default {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
     gap: 8px;
+
+    @media (max-width: 1100px) {
+        grid-template-columns: repeat(3, 1fr);
+    }
 
     @media (max-width: 650px) {
         grid-template-columns: repeat(2, 1fr);

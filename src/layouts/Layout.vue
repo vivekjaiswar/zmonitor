@@ -133,7 +133,12 @@
             <div class="app-content">
                 <main>
                     <router-view v-if="$root.loggedIn" />
-                    <Login v-if="!$root.loggedIn && $root.allowLoginDialog" />
+                    <Login v-else-if="$root.allowLoginDialog" />
+                    <div v-else class="d-flex justify-content-center align-items-center py-5">
+                        <div class="spinner-border spinner" role="status">
+                            <span class="visually-hidden">{{ $t("Loading") }}</span>
+                        </div>
+                    </div>
                 </main>
             </div>
         </template>
@@ -149,7 +154,12 @@
 
             <main>
                 <router-view v-if="$root.loggedIn" />
-                <Login v-if="!$root.loggedIn && $root.allowLoginDialog" />
+                <Login v-else-if="$root.allowLoginDialog" />
+                <div v-else class="d-flex justify-content-center align-items-center py-5">
+                    <div class="spinner-border spinner" role="status">
+                        <span class="visually-hidden">{{ $t("Loading") }}</span>
+                    </div>
+                </div>
             </main>
         </template>
 
@@ -333,6 +343,7 @@ $app-header-height: 56px;
 // header+collapsible-sidebar shell (approved via /plan-design-review,
 // 2026-09-27 - docs/isp-nms-frontend-redesign.md).
 .app-header {
+    position: relative;
     height: $app-header-height;
     display: flex;
     align-items: center;
@@ -504,6 +515,10 @@ $topnav-collapse-breakpoint: 900px;
         .dark & {
             border-color: $dark-border-color;
         }
+
+        @media (max-width: 1024px) {
+            display: none;
+        }
     }
 }
 
@@ -548,23 +563,29 @@ $topnav-collapse-breakpoint: 900px;
     height: calc(60px + env(safe-area-inset-bottom));
     width: 100%;
     left: 0;
+    display: flex;
+    align-items: stretch;
     background-color: #fff;
     box-shadow:
         0 15px 47px 0 rgba(0, 0, 0, 0.05),
         0 5px 14px 0 rgba(0, 0, 0, 0.05);
     text-align: center;
     white-space: nowrap;
-    padding: 0 10px env(safe-area-inset-bottom);
+    padding: 0 4px env(safe-area-inset-bottom);
 
     a {
+        flex: 1 1 0;
+        min-width: 0;
         text-align: center;
-        width: 25%;
-        display: inline-block;
-        height: 100%;
-        padding: 8px 10px 0;
-        font-size: 13px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 4px 1px 0;
+        font-size: 10.5px;
+        letter-spacing: -0.02em;
         color: #c1c1c1;
         overflow: hidden;
+        text-overflow: ellipsis;
         text-decoration: none;
 
         &.router-link-exact-active,
@@ -574,7 +595,9 @@ $topnav-collapse-breakpoint: 900px;
         }
 
         div {
-            font-size: 20px;
+            font-size: 19px;
+            line-height: 1.1;
+            margin-bottom: 2px;
         }
     }
 }
@@ -691,7 +714,7 @@ $topnav-collapse-breakpoint: 900px;
 
 @media (max-width: 770px) {
     .clear-all-toast-btn {
-        bottom: 72px;
+        bottom: calc(72px + env(safe-area-inset-bottom));
     }
 }
 </style>

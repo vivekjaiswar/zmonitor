@@ -38,7 +38,15 @@
                 </div>
                 <div class="settings-content col-lg-9 col-md-7">
                     <div v-if="currentPage" class="settings-content-header">
-                        {{ subMenus[currentPage].title }}
+                        <router-link
+                            v-if="$root.isMobile"
+                            to="/settings"
+                            class="me-2 text-decoration-none"
+                            :aria-label="$t('Settings')"
+                        >
+                            <font-awesome-icon icon="chevron-left" />
+                        </router-link>
+                        {{ subMenus[currentPage]?.title }}
                     </div>
                     <div class="mx-3">
                         <router-view v-slot="{ Component }">
@@ -311,6 +319,9 @@ footer {
 }
 
 .settings-content {
+    min-width: 0;
+    overflow-wrap: anywhere;
+
     .settings-content-header {
         width: calc(100% + 20px);
         border-bottom: 1px solid #dee2e6;
@@ -326,7 +337,10 @@ footer {
         }
 
         .mobile & {
-            padding: 15px 0 0 0;
+            width: 100%;
+            margin-top: 0;
+            margin-right: 0;
+            padding: 10px 0 8px;
 
             .dark & {
                 background-color: transparent;

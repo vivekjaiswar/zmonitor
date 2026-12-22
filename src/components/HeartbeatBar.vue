@@ -84,6 +84,7 @@ export default {
             tooltipY: 0,
             tooltipPosition: "below",
             tooltipTimeoutId: null,
+            moveTimeoutId: null,
             // Canvas
             hoveredBeatIndex: -1,
         };
@@ -107,6 +108,10 @@ export default {
             } else {
                 return this.heartbeatList;
             }
+        },
+
+        lastBeat() {
+            return this.beatList?.length ? this.beatList[this.beatList.length - 1] : null;
         },
 
         /**
@@ -294,16 +299,13 @@ export default {
         },
     },
     watch: {
-        beatList: {
-            handler() {
-                // Only handle the slide animation, drawCanvas is triggered by shortBeatList watcher
-                this.move = true;
-
-                setTimeout(() => {
-                    this.move = false;
-                }, 300);
-            },
-            deep: true,
+        lastBeat() {
+            // Only handle the slide animation, drawCanvas is triggered by shortBeatList watcher
+            this.move = true;
+            clearTimeout(this.moveTimeoutId);
+            this.moveTimeoutId = setTimeout(() => {
+                this.move = false;
+            }, 300);
         },
 
         shortBeatList() {
@@ -326,7 +328,8 @@ export default {
     },
     unmounted() {
         window.removeEventListener("resize", this.resize);
-        // Clean up tooltip timeout
+        // Clean up tooltip and slide timers
+        clearTimeout(this.moveTimeoutId);
         if (this.tooltipTimeoutId) {
             clearTimeout(this.tooltipTimeoutId);
         }

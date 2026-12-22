@@ -104,10 +104,16 @@ export default {
 <style lang="scss" scoped>
 .container-fluid {
     width: 98%;
+
+    @media (max-width: 767.98px) {
+        width: 100%;
+    }
 }
 
-.row {
-    flex-wrap: nowrap;
+@media (min-width: 768px) {
+    .row {
+        flex-wrap: nowrap;
+    }
 }
 
 .resize-handle {

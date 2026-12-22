@@ -1009,12 +1009,20 @@ export default {
 
 .export-logs-custom-row {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 8px;
     margin-top: 6px;
 
     input[type="date"] {
         width: auto;
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 1024px) {
+    .functions .btn-group {
+        flex-wrap: wrap;
     }
 }
 
@@ -1154,7 +1162,8 @@ table {
         }
 
         h4 {
-            font-size: 1.1rem;
+            font-size: 0.78rem;
+            white-space: normal;
         }
     }
 }

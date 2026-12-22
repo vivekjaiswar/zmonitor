@@ -68,38 +68,40 @@
                 </button>
             </div>
 
-            <table class="table">
-                <thead>
-                    <tr>
-                        <th></th>
-                        <th>{{ $t("IP") }}</th>
-                        <th>{{ $t("Name") }}</th>
-                        <th>{{ $t("Description") }}</th>
-                        <th>{{ $t("LLDP Neighbors") }}</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr v-for="device in devices" :key="device.ip">
-                        <td>
-                            <input
-                                v-model="device.selected"
-                                type="checkbox"
-                                class="form-check-input"
-                                :disabled="device.alreadyMonitored"
-                            />
-                        </td>
-                        <td class="mono">{{ device.ip }}</td>
-                        <td>
-                            {{ device.sysName || "-" }}
-                            <span v-if="device.alreadyMonitored" class="badge bg-secondary ms-1">
-                                {{ $t("alreadyMonitored") }}
-                            </span>
-                        </td>
-                        <td class="text-truncate" style="max-width: 300px">{{ device.sysDescr }}</td>
-                        <td>{{ device.lldpNeighbors.join(", ") || "-" }}</td>
-                    </tr>
-                </tbody>
-            </table>
+            <div class="table-responsive">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th></th>
+                            <th>{{ $t("IP") }}</th>
+                            <th>{{ $t("Name") }}</th>
+                            <th>{{ $t("Description") }}</th>
+                            <th>{{ $t("LLDP Neighbors") }}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr v-for="device in devices" :key="device.ip">
+                            <td>
+                                <input
+                                    v-model="device.selected"
+                                    type="checkbox"
+                                    class="form-check-input"
+                                    :disabled="device.alreadyMonitored"
+                                />
+                            </td>
+                            <td class="mono">{{ device.ip }}</td>
+                            <td>
+                                {{ device.sysName || "-" }}
+                                <span v-if="device.alreadyMonitored" class="badge bg-secondary ms-1">
+                                    {{ $t("alreadyMonitored") }}
+                                </span>
+                            </td>
+                            <td class="text-truncate" style="max-width: 300px">{{ device.sysDescr }}</td>
+                            <td>{{ device.lldpNeighbors.join(", ") || "-" }}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
         </div>
 
         <div v-else-if="scanCompleted" class="form-text">{{ $t("snmpDiscoveryNoDevices") }}</div>

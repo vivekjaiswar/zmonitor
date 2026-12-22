@@ -174,6 +174,7 @@ export default {
 
 .item {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 10px;
     border-radius: 10px;

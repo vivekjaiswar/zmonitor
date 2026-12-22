@@ -5,12 +5,12 @@
 </template>
 
 <script>
+import { defineAsyncComponent } from "vue";
 import axios from "axios";
-import StatusPage from "./StatusPage.vue";
 
 export default {
     components: {
-        StatusPage,
+        StatusPage: defineAsyncComponent(() => import("./StatusPage.vue")),
     },
     data() {
         return {

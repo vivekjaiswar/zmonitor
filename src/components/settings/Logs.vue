@@ -1,6 +1,6 @@
 <template>
     <div>
-        <div class="d-flex justify-content-between align-items-center mb-3">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
             <div class="form-text mb-0">{{ $t("logsPageDesc") }}</div>
             <div class="btn-group">
                 <button class="btn btn-normal" :disabled="loading" @click="load">

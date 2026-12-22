@@ -274,7 +274,7 @@
 <script>
 import HiddenInput from "../../components/HiddenInput.vue";
 import dayjs from "dayjs";
-import { timezoneList } from "../../util-frontend";
+import { timezoneList } from "../../util-timezone";
 
 export default {
     components: {

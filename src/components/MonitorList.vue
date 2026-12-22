@@ -329,7 +329,7 @@ export default {
         },
     },
     mounted() {
-        window.addEventListener("scroll", this.onScroll);
+        window.addEventListener("scroll", this.onScroll, { passive: true });
 
         // Prefill from the top-nav global search (?q=), which routes here
         // since global search is scoped to monitors only for now.
@@ -346,10 +346,9 @@ export default {
          * @returns {void}
          */
         onScroll() {
-            if (window.top.scrollY <= 133) {
-                this.windowTop = window.top.scrollY;
-            } else {
-                this.windowTop = 133;
+            const top = Math.min(window.top.scrollY, 133);
+            if (top !== this.windowTop) {
+                this.windowTop = top;
             }
         },
         /**

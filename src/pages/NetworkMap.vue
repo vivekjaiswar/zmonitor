@@ -9,7 +9,7 @@
 
             <div class="map-shell">
                 <div class="map-main">
-                    <div v-if="tilesUnavailable" class="tiles-unavailable shadow-box mb-3">
+                    <div v-show="tilesUnavailable" class="tiles-unavailable shadow-box mb-3">
                         <p class="mb-2">{{ $t("mapTilesUnavailable") }}</p>
                         <ul class="mb-0">
                             <li v-for="m in mappedMonitors" :key="m.id">
@@ -19,7 +19,7 @@
                         </ul>
                     </div>
 
-                    <div v-else id="network-map" class="shadow-box"></div>
+                    <div v-show="!tilesUnavailable" id="network-map" class="shadow-box"></div>
                 </div>
 
                 <!-- Severity-first: what's broken gets the most visual weight, healthy monitors collapse. -->
@@ -92,6 +92,7 @@ export default {
         return {
             map: null,
             markers: {},
+            markerMeta: {},
             tileErrorCount: 0,
             tilesUnavailable: false,
             pollTimer: null,
@@ -151,29 +152,43 @@ export default {
     },
 
     watch: {
-        "$root.monitorList": {
-            deep: true,
-            handler() {
-                this.renderMarkers();
-            },
+        mappedMonitors() {
+            this.renderMarkers();
+        },
+        statusList() {
+            this.renderMarkers();
+        },
+        tilesUnavailable(unavailable) {
+            if (!unavailable && this.map) {
+                this.$nextTick(() => this.map.invalidateSize());
+            }
         },
     },
 
     mounted() {
         this.initMap();
+        window.addEventListener("resize", this.onResize);
         this.pollTimer = setInterval(() => {
-            this.$root.getMonitorList();
+            if (!document.hidden) {
+                this.$root.getMonitorList();
+            }
         }, POLL_INTERVAL_MS);
     },
 
     beforeUnmount() {
         clearInterval(this.pollTimer);
+        window.removeEventListener("resize", this.onResize);
         if (this.map) {
             this.map.remove();
         }
     },
 
     methods: {
+        onResize() {
+            if (this.map && !this.tilesUnavailable) {
+                this.map.invalidateSize();
+            }
+        },
         initMap() {
             this.map = L.map("network-map").setView([ 20, 0 ], 2);
 
@@ -222,25 +237,37 @@ export default {
             const currentIds = new Set();
             for (const monitor of this.mappedMonitors) {
                 currentIds.add(monitor.id);
-                const icon = this.markerIcon(monitor);
+                const color = this.$root.statusList?.[monitor.id]?.color || "secondary";
+                const popupText = monitor.locationInherited
+                    ? `${monitor.name} <span class="map-popup-inherited">(${this.$t("mapLocationInherited")})</span>`
+                    : monitor.name;
+                const prev = this.markerMeta[monitor.id];
 
                 if (this.markers[monitor.id]) {
-                    this.markers[monitor.id].setLatLng([ monitor.lat, monitor.lng ]);
-                    this.markers[monitor.id].setIcon(icon);
+                    if (!prev || prev.lat !== monitor.lat || prev.lng !== monitor.lng) {
+                        this.markers[monitor.id].setLatLng([ monitor.lat, monitor.lng ]);
+                    }
+                    if (!prev || prev.color !== color) {
+                        this.markers[monitor.id].setIcon(this.markerIcon(monitor));
+                    }
+                    if (!prev || prev.popupText !== popupText) {
+                        this.markers[monitor.id].setPopupContent(popupText);
+                    }
                 } else {
-                    const popupText = monitor.locationInherited
-                        ? `${monitor.name} <span class="map-popup-inherited">(${this.$t("mapLocationInherited")})</span>`
-                        : monitor.name;
+                    const icon = this.markerIcon(monitor);
                     this.markers[monitor.id] = L.marker([ monitor.lat, monitor.lng ], { icon })
                         .addTo(this.map)
                         .bindPopup(popupText);
                 }
+
+                this.markerMeta[monitor.id] = { lat: monitor.lat, lng: monitor.lng, color, popupText };
             }
 
             for (const id of Object.keys(this.markers)) {
                 if (!currentIds.has(Number(id))) {
                     this.map.removeLayer(this.markers[id]);
                     delete this.markers[id];
+                    delete this.markerMeta[id];
                 }
             }
         },
@@ -264,6 +291,12 @@ export default {
 .map-main {
     flex: 1;
     min-width: 0;
+
+    @media (max-width: 770px) {
+        // Without width: 100%, align-items: flex-start collapses this column child to 0px wide.
+        width: 100%;
+        flex: none;
+    }
 }
 
 #network-map {
@@ -271,6 +304,11 @@ export default {
     min-height: 400px;
     padding: 0;
     overflow: hidden;
+
+    @media (max-width: 770px) {
+        height: 50vh;
+        min-height: 280px;
+    }
 
     // Free OpenStreetMap tiles are light-only; invert+rotate is the standard
     // no-dependency trick to make them fit a dark UI without a paid dark-tile
