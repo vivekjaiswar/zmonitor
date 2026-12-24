@@ -90,6 +90,8 @@ if (isDev || process.env.UPTIME_KUMA_DEBUG_INSPECTOR === "1") {
 const checkVersion = require("./check-version");
 log.info("server", "ZMonitor Version:", checkVersion.version);
 
+const license = require("./license/client");
+
 
 log.info("server", "Loading modules");
 
@@ -2345,6 +2347,7 @@ let needSetup = false;
         await initBackgroundJobs();
 
         checkVersion.startInterval();
+        license.startCheckInLoop();
     });
 
     // Start cloudflared at the end if configured

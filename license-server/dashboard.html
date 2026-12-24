@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ZMonitor Licensing — ZennialHub</title>
+    <style>
+        :root {
+            --bg: #0d1117;
+            --surface: #161b22;
+            --border: #1d2634;
+            --text: #e6edf3;
+            --muted: #8b949e;
+            --accent: #3b82c4;
+            --up: #3fb950;
+            --warn: #d29922;
+            --down: #da3633;
+            --sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--sans);
+            font-size: 14px;
+            line-height: 1.45;
+        }
+        a { color: var(--accent); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 12px 24px;
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            color: var(--text);
+            text-decoration: none;
+        }
+        .brand img { width: 22px; height: 22px; }
+        .nav { display: flex; align-items: center; gap: 16px; font-size: 13px; }
+        main { max-width: 1120px; margin: 0 auto; padding: 24px; }
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 20px;
+        }
+        .login-box { max-width: 380px; margin: 64px auto; }
+        .login-box h1 { margin: 0 0 6px; font-size: 18px; font-weight: 600; }
+        .login-box p { margin: 0 0 16px; color: var(--muted); font-size: 13px; }
+        label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+        input[type="password"], input[type="date"] {
+            width: 100%;
+            padding: 8px 10px;
+            background: var(--bg);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 2px;
+            font: inherit;
+        }
+        input[type="date"] { width: auto; font-family: var(--mono); padding: 4px 8px; }
+        input:focus { outline: 1px solid var(--accent); border-color: var(--accent); }
+        button {
+            padding: 7px 14px;
+            background: var(--accent);
+            color: #fff;
+            border: 1px solid var(--accent);
+            border-radius: 2px;
+            font: inherit;
+            font-weight: 500;
+            cursor: pointer;
+        }
+        button.secondary {
+            background: transparent;
+            color: var(--text);
+            border-color: var(--border);
+        }
+        button.danger {
+            background: var(--down);
+            border-color: var(--down);
+        }
+        button:disabled { opacity: 0.5; cursor: not-allowed; }
+        .err { color: var(--down); font-size: 13px; margin-top: 10px; min-height: 18px; }
+        .toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .toolbar h1 { margin: 0; font-size: 20px; font-weight: 600; }
+        .toolbar-actions { display: flex; gap: 8px; align-items: center; }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+        @media (max-width: 820px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        .stat {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 2px;
+            padding: 12px 14px;
+        }
+        .stat-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+        .stat-val { font-family: var(--mono); font-size: 24px; font-weight: 500; margin-top: 4px; font-variant-numeric: tabular-nums; }
+        .badge {
+            display: inline-block;
+            padding: 2px 6px;
+            border-radius: 2px;
+            font-size: 11px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+        .badge.up { background: rgba(63, 185, 80, 0.16); color: var(--up); border: 1px solid rgba(63, 185, 80, 0.35); }
+        .badge.warn { background: rgba(210, 153, 34, 0.16); color: var(--warn); border: 1px solid rgba(210, 153, 34, 0.35); }
+        .badge.down { background: rgba(218, 54, 51, 0.16); color: var(--down); border: 1px solid rgba(218, 54, 51, 0.35); }
+        .badge.muted { background: rgba(139, 148, 158, 0.12); color: var(--muted); border: 1px solid var(--border); }
+        .table-wrap { overflow-x: auto; padding: 0; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td {
+            padding: 10px 14px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+            white-space: nowrap;
+        }
+        th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 500; }
+        tr:last-child td { border-bottom: 0; }
+        .empty { text-align: center; color: var(--muted); padding: 32px 16px; }
+        .hint { margin-top: 16px; color: var(--muted); font-size: 12px; }
+        .hidden { display: none !important; }
+        .date-cell { display: flex; gap: 6px; align-items: center; }
+    </style>
+</head>
+<body>
+    <header>
+        <a class="brand" href="/">
+            <img src="/icon.svg" alt="" />
+            <span>ZMonitor</span>
+            <span style="color: var(--muted); font-weight: 400;">/ Licensing</span>
+        </a>
+        <nav class="nav">
+            <a href="/">Overview</a>
+            <a href="/dashboard">Monitoring Login</a>
+            <button id="logoutBtn" class="secondary hidden" type="button">Sign out</button>
+        </nav>
+    </header>
+
+    <main>
+        <section id="loginView" class="card login-box">
+            <h1>Licensing Console</h1>
+            <p>Sign in with the license server admin password to view customer installs and check-ins.</p>
+            <form id="loginForm">
+                <label for="passwordInput">Admin password</label>
+                <input id="passwordInput" type="password" autocomplete="current-password" required />
+                <div style="margin-top: 12px;">
+                    <button type="submit" style="width: 100%;">Sign in</button>
+                </div>
+                <div id="loginError" class="err"></div>
+            </form>
+        </section>
+
+        <section id="appView" class="hidden">
+            <div class="toolbar">
+                <h1>Customer Installs</h1>
+                <div class="toolbar-actions">
+                    <button id="refreshBtn" class="secondary" type="button">Refresh</button>
+                    <button id="killSwitchBtn" class="secondary" type="button">Kill switch: OFF</button>
+                </div>
+            </div>
+
+            <div class="stats">
+                <div class="stat"><div class="stat-label">Total Installs</div><div id="statTotal" class="stat-val">0</div></div>
+                <div class="stat"><div class="stat-label">Active (24h)</div><div id="stat24h" class="stat-val" style="color: var(--up);">0</div></div>
+                <div class="stat"><div class="stat-label">Active (7d)</div><div id="stat7d" class="stat-val">0</div></div>
+                <div class="stat"><div class="stat-label">Paid Active</div><div id="statPaid" class="stat-val" style="color: var(--accent);">0</div></div>
+                <div class="stat"><div class="stat-label">Kill Switch</div><div id="statKill" class="stat-val">OFF</div></div>
+            </div>
+
+            <div class="card table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Install ID</th>
+                            <th>Status</th>
+                            <th>First Seen</th>
+                            <th>Last Check-in</th>
+                            <th>Paid Through</th>
+                        </tr>
+                    </thead>
+                    <tbody id="installsBody"></tbody>
+                </table>
+            </div>
+
+            <div id="appError" class="err"></div>
+            <p class="hint">
+                Check-in endpoint: <span class="mono" id="checkinUrl"></span>
+            </p>
+        </section>
+    </main>
+
+    <script>
+        const STORAGE_KEY = "zmonitor_license_pw";
+        let adminPassword = sessionStorage.getItem(STORAGE_KEY) || "";
+        let killSwitchActive = false;
+
+        const $ = (id) => document.getElementById(id);
+        $("checkinUrl").textContent = `${location.origin}${location.pathname.replace(/\/?$/, "/")}check-in`;
+
+        function esc(value) {
+            return String(value ?? "").replace(/[&<>"']/g, (ch) => ({
+                "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+            }[ch]));
+        }
+
+        function fmtDate(iso) {
+            if (!iso) return "—";
+            const d = new Date(iso);
+            return Number.isNaN(d.getTime()) ? esc(iso) : d.toISOString().replace("T", " ").slice(0, 16) + "Z";
+        }
+
+        async function api(path, options = {}) {
+            const res = await fetch(path, {
+                ...options,
+                headers: {
+                    "Content-Type": "application/json",
+                    "X-Admin-Password": adminPassword,
+                    ...(options.headers || {}),
+                },
+            });
+            if (res.status === 401) {
+                throw new Error("UNAUTHORIZED");
+            }
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) {
+                throw new Error(data.error || `Request failed (${res.status})`);
+            }
+            return data;
+        }
+
+        function showLogin(msg = "") {
+            $("loginView").classList.remove("hidden");
+            $("appView").classList.add("hidden");
+            $("logoutBtn").classList.add("hidden");
+            $("loginError").textContent = msg;
+        }
+
+        function showApp() {
+            $("loginView").classList.add("hidden");
+            $("appView").classList.remove("hidden");
+            $("logoutBtn").classList.remove("hidden");
+            $("loginError").textContent = "";
+        }
+
+        function render(data) {
+            const installs = data.installs || [];
+            killSwitchActive = !!data.killSwitchActive;
+
+            const now = Date.now();
+            const today = new Date().toISOString().slice(0, 10);
+            const active24h = installs.filter((i) => now - new Date(i.last_checkin_at).getTime() <= 86400e3).length;
+            const active7d = installs.filter((i) => now - new Date(i.last_checkin_at).getTime() <= 7 * 86400e3).length;
+            const paidActive = installs.filter((i) => i.paid_through_date && i.paid_through_date >= today).length;
+
+            $("statTotal").textContent = installs.length;
+            $("stat24h").textContent = active24h;
+            $("stat7d").textContent = active7d;
+            $("statPaid").textContent = paidActive;
+            $("statKill").textContent = killSwitchActive ? "ON" : "OFF";
+            $("statKill").style.color = killSwitchActive ? "var(--down)" : "var(--up)";
+
+            const killBtn = $("killSwitchBtn");
+            killBtn.textContent = killSwitchActive ? "Disable Kill Switch" : "Enable Kill Switch";
+            killBtn.className = killSwitchActive ? "danger" : "secondary";
+
+            const body = $("installsBody");
+            if (installs.length === 0) {
+                body.innerHTML = '<tr><td colspan="5" class="empty">No customer installs have checked in yet.</td></tr>';
+                return;
+            }
+
+            body.innerHTML = installs.map((row) => {
+                const ageMs = now - new Date(row.last_checkin_at).getTime();
+                let badge = '<span class="badge muted">Stale</span>';
+                if (ageMs <= 86400e3) {
+                    badge = '<span class="badge up">Online</span>';
+                } else if (ageMs <= 7 * 86400e3) {
+                    badge = '<span class="badge warn">Idle</span>';
+                }
+                if (row.paid_through_date && row.paid_through_date < today) {
+                    badge = '<span class="badge down">Expired</span>';
+                }
+                const dateVal = row.paid_through_date ? esc(row.paid_through_date.slice(0, 10)) : "";
+                return `<tr>
+                    <td class="mono">${esc(row.install_id)}</td>
+                    <td>${badge}</td>
+                    <td class="mono">${fmtDate(row.created_at)}</td>
+                    <td class="mono">${fmtDate(row.last_checkin_at)}</td>
+                    <td>
+                        <div class="date-cell">
+                            <input type="date" value="${dateVal}" data-id="${esc(row.install_id)}" />
+                            <button type="button" class="secondary" data-save="${esc(row.install_id)}">Save</button>
+                            <button type="button" class="secondary" data-clear="${esc(row.install_id)}">Clear</button>
+                        </div>
+                    </td>
+                </tr>`;
+            }).join("");
+        }
+
+        async function load() {
+            $("appError").textContent = "";
+            try {
+                const data = await api("admin/installs");
+                showApp();
+                render(data);
+            } catch (err) {
+                if (err.message === "UNAUTHORIZED") {
+                    adminPassword = "";
+                    sessionStorage.removeItem(STORAGE_KEY);
+                    showLogin("Invalid password.");
+                } else {
+                    $("appError").textContent = err.message;
+                }
+            }
+        }
+
+        $("loginForm").addEventListener("submit", (e) => {
+            e.preventDefault();
+            adminPassword = $("passwordInput").value;
+            sessionStorage.setItem(STORAGE_KEY, adminPassword);
+            load();
+        });
+
+        $("logoutBtn").addEventListener("click", () => {
+            adminPassword = "";
+            sessionStorage.removeItem(STORAGE_KEY);
+            $("passwordInput").value = "";
+            showLogin();
+        });
+
+        $("refreshBtn").addEventListener("click", load);
+
+        $("killSwitchBtn").addEventListener("click", async () => {
+            const next = !killSwitchActive;
+            if (next && !confirm("Enable global kill switch for all checking-in installs?")) {
+                return;
+            }
+            try {
+                await api("admin/kill-switch", {
+                    method: "POST",
+                    body: JSON.stringify({ active: next }),
+                });
+                load();
+            } catch (err) {
+                $("appError").textContent = err.message;
+            }
+        });
+
+        $("installsBody").addEventListener("click", async (e) => {
+            const saveId = e.target.getAttribute("data-save");
+            const clearId = e.target.getAttribute("data-clear");
+            const installId = saveId || clearId;
+            if (!installId) return;
+            const input = Array.from($("installsBody").querySelectorAll("input[type='date']"))
+                .find((el) => el.getAttribute("data-id") === installId);
+            const date = clearId ? null : (input?.value || null);
+            try {
+                await api(`admin/installs/${encodeURIComponent(installId)}/paid-through`, {
+                    method: "POST",
+                    body: JSON.stringify({ date }),
+                });
+                load();
+            } catch (err) {
+                $("appError").textContent = err.message;
+            }
+        });
+
+        if (adminPassword) {
+            load();
+        }
+    </script>
+</body>
+</html>

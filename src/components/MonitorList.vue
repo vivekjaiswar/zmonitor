@@ -629,11 +629,11 @@ export default {
                 statusMatch = this.filterState.status.includes(monitor.status);
             }
 
-            // filter by active
-            let activeMatch = true;
-            if (this.filterState.active != null && this.filterState.active.length > 0) {
-                activeMatch = this.filterState.active.includes(monitor.active);
-            }
+            // filter by active; hide paused monitors unless explicitly selected
+            const activeMatch =
+                this.filterState.active?.length > 0
+                    ? this.filterState.active.includes(monitor.active)
+                    : monitor.active !== false;
 
             // filter by tags
             let tagsMatch = true;
