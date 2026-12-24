@@ -99,6 +99,18 @@ function startCheckInLoop() {
 }
 
 /**
+ * Current cached license status for Settings -> About (never hits the network).
+ * @returns {Promise<{state: string, paidThroughDate: ?string}>} Cached license state
+ */
+async function getStatus() {
+    const claims = await Settings.get("licenseClaims");
+    return {
+        state: computeState(claims),
+        paidThroughDate: claims?.paidThroughDate || null,
+    };
+}
+
+/**
  * Stop the periodic check-in loop.
  * @returns {void}
  */
@@ -106,4 +118,4 @@ function stopCheckInLoop() {
     clearInterval(checkInTimer);
 }
 
-module.exports = { computeState, checkIn, startCheckInLoop, stopCheckInLoop, PUBLIC_KEY };
+module.exports = { computeState, checkIn, getStatus, startCheckInLoop, stopCheckInLoop, PUBLIC_KEY };

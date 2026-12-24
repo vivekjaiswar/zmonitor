@@ -9,6 +9,7 @@ const io = server.io;
 const { setting } = require("./util-server");
 const checkVersion = require("./check-version");
 const Database = require("./database");
+const { getStatus: getLicenseStatus } = require("./license/client");
 
 /**
  * Send list of notification providers to client
@@ -161,6 +162,7 @@ async function sendInfo(socket, hideVersion = false) {
             platform: process.platform, // linux or win32
             arch: process.arch, // x86 or arm
         };
+        info.license = await getLicenseStatus();
     }
 
     socket.emit("info", info);

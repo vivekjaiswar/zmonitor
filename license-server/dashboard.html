@@ -301,10 +301,12 @@
                 } else if (ageMs <= 7 * 86400e3) {
                     badge = '<span class="badge warn">Idle</span>';
                 }
-                if (row.paid_through_date && row.paid_through_date < today) {
+                const isLifetime = Boolean(row.paid_through_date && row.paid_through_date.startsWith("9999-"));
+                if (!isLifetime && row.paid_through_date && row.paid_through_date < today) {
                     badge = '<span class="badge down">Expired</span>';
                 }
                 const dateVal = row.paid_through_date ? esc(row.paid_through_date.slice(0, 10)) : "";
+                const lifetimeTag = isLifetime ? '<span class="badge up">Lifetime</span>' : "";
                 return `<tr>
                     <td class="mono">${esc(row.install_id)}</td>
                     <td>${badge}</td>
@@ -312,6 +314,7 @@
                     <td class="mono">${fmtDate(row.last_checkin_at)}</td>
                     <td>
                         <div class="date-cell">
+                            ${lifetimeTag}
                             <input type="date" value="${dateVal}" data-id="${esc(row.install_id)}" />
                             <button type="button" class="secondary" data-save="${esc(row.install_id)}">Save</button>
                             <button type="button" class="secondary" data-clear="${esc(row.install_id)}">Clear</button>
